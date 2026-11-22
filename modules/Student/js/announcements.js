@@ -20,6 +20,7 @@ document.addEventListener("click", function (event) {
     notificationPopover.hidden = true;
   }
 });
+
 function filterAnnouncements() {
     const searchText = searchInput.value.trim().toLowerCase();
     const selectedCategory = categoryFilter.value;
