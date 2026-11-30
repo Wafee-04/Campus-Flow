@@ -1,4 +1,4 @@
-/* Lost & Found page - follows the Announcements page layout */
+
 .lost-found-content { min-height: calc(100vh - 56px); }
 .lost-found-content .page-heading { margin-bottom: 20px; }
 .lost-found-content .page-heading h2 { margin: 0 0 7px; color: var(--primary-color, #173B70); font-size: 17px; font-weight: 700; }

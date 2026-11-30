@@ -1,4 +1,4 @@
-/* Events page - follows the Campus Flow Student Portal layout */
+
 .events-content { min-height: calc(100vh - 56px); }
 
 .events-heading {
@@ -180,7 +180,6 @@
 }
 .events-note { margin-top: 16px; color: #8794A7; font-size: 9px; line-height: 1.5; }
 
-/* Event details popup */
 .modal-overlay {
   position: fixed;
   inset: 0;

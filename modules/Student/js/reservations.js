@@ -1,4 +1,3 @@
-// Reservation request form, status filter, counters and request details
 
 const statusFilter = document.getElementById("statusFilter");
 const tableBody = document.getElementById("reservationTableBody");
@@ -15,7 +14,6 @@ const detailsModal = document.getElementById("detailsModal");
 const reservationForm = document.getElementById("reservationForm");
 const formMessage = document.getElementById("formMessage");
 
-// Keep sample and newly submitted request information for the details popup.
 const reservationDetails = {
   "r-1001": {
     room: "Discussion Room",
@@ -229,7 +227,6 @@ document.querySelectorAll("[data-close-details]").forEach(function(button) {
   });
 });
 
-// Close either popup by clicking its dark background or pressing Escape.
 [reservationModal, detailsModal].forEach(function(modal) {
   modal.addEventListener("click", function(event) {
     if (event.target === modal) {
