@@ -54,25 +54,25 @@
       <div class="club-card-top"><div class="club-symbol">CC</div><span class="club-category">Technology</span></div>
       <h3>Computer Club</h3><p>A community for students interested in programming, technology, innovation and learning together.</p>
       <div class="club-meta"><span>Technology &amp; Innovation</span><span>Open membership</span></div>
-      <div class="club-actions"><a href="club-details.php?club=computer" class="club-details-link">View Details</a><button class="join-button joined" data-joined="true" type="button">Joined</button></div>
+      <div class="club-actions"><a href="club-details.html?club=computer" class="club-details-link">View Details</a><button class="join-button joined" data-joined="true" type="button">Joined</button></div>
     </article>
     <article class="club-card" data-category="cultural" data-name="cultural club">
       <div class="club-card-top"><div class="club-symbol">Cu</div><span class="club-category">Cultural</span></div>
       <h3>Cultural Club</h3><p>A place to participate in cultural activities, creative programs and campus celebrations.</p>
       <div class="club-meta"><span>Arts &amp; Culture</span><span>Open membership</span></div>
-      <div class="club-actions"><a href="club-details.php?club=cultural" class="club-details-link">View Details</a><button class="join-button" data-joined="false" type="button">Join Club</button></div>
+      <div class="club-actions"><a href="club-details.html?club=cultural" class="club-details-link">View Details</a><button class="join-button" data-joined="false" type="button">Join Club</button></div>
     </article>
     <article class="club-card" data-category="sports" data-name="sports club">
       <div class="club-card-top"><div class="club-symbol">SC</div><span class="club-category">Sports</span></div>
       <h3>Sports Club</h3><p>Connect with fellow students through sports activities, teamwork and recreational events.</p>
       <div class="club-meta"><span>Sports &amp; Recreation</span><span>Open membership</span></div>
-      <div class="club-actions"><a href="club-details.php?club=sports" class="club-details-link">View Details</a><button class="join-button" data-joined="false" type="button">Join Club</button></div>
+      <div class="club-actions"><a href="club-details.html?club=sports" class="club-details-link">View Details</a><button class="join-button" data-joined="false" type="button">Join Club</button></div>
     </article>
     <article class="club-card" data-category="social" data-name="volunteer club">
       <div class="club-card-top"><div class="club-symbol">VC</div><span class="club-category">Social</span></div>
       <h3>Volunteer Club</h3><p>Take part in student-led initiatives, volunteering activities and community engagement.</p>
       <div class="club-meta"><span>Community Service</span><span>Open membership</span></div>
-      <div class="club-actions"><a href="club-details.php?club=volunteer" class="club-details-link">View Details</a><button class="join-button" data-joined="false" type="button">Join Club</button></div>
+      <div class="club-actions"><a href="club-details.html?club=volunteer" class="club-details-link">View Details</a><button class="join-button" data-joined="false" type="button">Join Club</button></div>
     </article>
   </div>
   <p class="clubs-empty" id="clubsEmpty" hidden>No clubs match your search.</p>
