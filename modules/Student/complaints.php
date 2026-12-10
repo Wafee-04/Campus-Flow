@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Campus Flow | Complaints</title>
 
-  <!-- These paths match the Student folder structure in your screenshot. -->
   <link rel="stylesheet" href="css/student.css">
   <link rel="stylesheet" href="css/complaints.css">
 </head>
