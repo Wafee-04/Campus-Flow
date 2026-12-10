@@ -12,16 +12,16 @@
   <aside class="sidebar" id="sidebar">
     <div class="brand"><h2>Campus Flow</h2><p>Student Portal</p></div>
     <nav class="side-nav" aria-label="Student navigation">
-      <a class="nav-link" href="index.html">Dashboard</a>
-      <a class="nav-link" href="announcements.html">Announcements</a>
-      <a class="nav-link" href="clubs.html">Clubs</a>
-      <a class="nav-link" href="events.html">Events</a>
-      <a class="nav-link" href="facilities-rooms.html">Facilities &amp; Rooms</a>
-      <a class="nav-link" href="reservations.html">Reservations</a>
-      <a class="nav-link" href="complaints.html">Complaints</a>
-      <a class="nav-link active" href="lost-found.html">Lost &amp; Found</a>
-      <a class="nav-link profile-link" href="profile.html">My profile</a>
-      <a class="nav-link logout-link" href="../../../index.html">Logout</a>
+      <a class="nav-link" href="index.php">Dashboard</a>
+      <a class="nav-link" href="announcements.php">Announcements</a>
+      <a class="nav-link" href="clubs.php">Clubs</a>
+      <a class="nav-link" href="events.php">Events</a>
+      <a class="nav-link" href="facilities-rooms.php">Facilities &amp; Rooms</a>
+      <a class="nav-link" href="reservations.php">Reservations</a>
+      <a class="nav-link" href="complaints.php">Complaints</a>
+      <a class="nav-link active" href="lost-found.php">Lost &amp; Found</a>
+      <a class="nav-link profile-link" href="profile.php">My profile</a>
+      <a class="nav-link logout-link" href="../../../index.php">Logout</a>
     </nav>
   </aside>
 
