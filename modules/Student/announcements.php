@@ -22,7 +22,7 @@
       <a class="nav-link" href="complaints.php">Complaints</a>
       <a class="nav-link" href="lost-found.php">Lost &amp; Found</a>
       <a class="nav-link profile-link" href="profile.php">My profile</a>
-      <a class="nav-link logout-link" href="../../../index.php">Logout</a>
+      <a class="nav-link logout-link" href="../../index.php">Logout</a>
     </nav>
   </aside>
 
@@ -66,21 +66,21 @@
           <div class="announcement-topline"><span class="announcement-category category-events">Events</span><time datetime="2026-11-17">17 Nov 2026</time></div>
           <h3>Registration for Tech Fest is Open</h3>
           <p>Registration is now open for the upcoming Tech Fest. Students interested in participating can check the event details and registration information.</p>
-          <a href="events.html" class="announcement-link">Explore Events <span aria-hidden="true">→</span></a>
+          <a href="events.php" class="announcement-link">Explore Events <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="announcement-card" data-category="maintenance">
           <div class="announcement-topline"><span class="announcement-category category-maintenance">Maintenance</span><time datetime="2026-11-15">15 Nov 2026</time></div>
           <h3>Campus Maintenance Schedule Updated</h3>
           <p>The campus maintenance schedule has been updated. Please check the latest information before planning to use campus facilities.</p>
-          <a href="facilities-rooms.html" class="announcement-link">View Facilities <span aria-hidden="true">→</span></a>
+          <a href="facilities-rooms.php" class="announcement-link">View Facilities <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="announcement-card" data-category="clubs">
           <div class="announcement-topline"><span class="announcement-category category-clubs">Clubs</span><time datetime="2026-11-12">12 Nov 2026</time></div>
           <h3>Club Membership Applications Are Open</h3>
           <p>Students can now explore campus clubs and review the available membership opportunities.</p>
-          <a href="clubs.html" class="announcement-link">Browse Clubs <span aria-hidden="true">→</span></a>
+          <a href="clubs.php" class="announcement-link">Browse Clubs <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="announcement-card" data-category="academic">

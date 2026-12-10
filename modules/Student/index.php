@@ -25,7 +25,7 @@
         <a class="nav-link" href="complaints.php">Complaints</a>
         <a class="nav-link" href="lost-found.php">Lost &amp; Found</a>
         <a class="nav-link profile-link" href="profile.php">My profile</a>
-        <a class="nav-link logout-link" href="../index.php">Logout</a>
+        <a class="nav-link logout-link" href="../../index.php">Logout</a>
       </nav>
     </aside>
 
@@ -91,10 +91,10 @@
         <section class="quick-access">
           <h3>Quick Access</h3>
           <div class="quick-grid">
-            <a class="quick-card" href="clubs.html">Browse<br>Clubs</a>
-            <a class="quick-card" href="events.html">Explore<br>Events</a>
-            <a class="quick-card" href="facilities-rooms.html">Reserve a<br>Room</a>
-            <a class="quick-card" href="complaints.html">Submit a<br>Complaint</a>
+            <a class="quick-card" href="clubs.php">Browse<br>Clubs</a>
+            <a class="quick-card" href="events.php">Explore<br>Events</a>
+            <a class="quick-card" href="facilities-rooms.php">Reserve a<br>Room</a>
+            <a class="quick-card" href="complaints.php">Submit a<br>Complaint</a>
           </div>
         </section>
       </section>
