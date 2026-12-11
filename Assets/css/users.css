@@ -364,3 +364,19 @@
     background: white;
     cursor: pointer;
 }
+
+
+/* User Action Buttons */
+.users-table td:last-child {
+    white-space: nowrap;
+}
+
+.users-table .action-btn {
+    margin: 0 3px;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
