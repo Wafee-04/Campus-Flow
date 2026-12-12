@@ -1,13 +1,486 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Clubs Management | Campus Flow</title>
+
     <link rel="stylesheet" href="../../assets/css/common.css">
-    <title>Campus Flow | Clubs</title>
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+    <link rel="stylesheet" href="../../assets/css/clubs.css">
 </head>
+
 <body>
-    
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Campus Flow</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="users.html">User Management</a></li>
+                <li><a href="announcements.html">Announcements</a></li>
+                <li><a href="clubs.html" class="active">Clubs</a></li>
+                <li><a href="#">Events</a></li>
+                <li><a href="#">Facilities</a></li>
+                <li><a href="#">Complaints</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </nav>
+
+    </aside>
+
+
+    <div class="dashboard-container">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <h1>Clubs Management</h1>
+                <p>Manage campus clubs and memberships</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <!-- NOTIFICATIONS -->
+                <div class="notification-wrapper">
+
+                    <button class="notification-btn" id="notificationBtn">
+                        Notifications
+                        <span class="notification-count" id="notificationCount">3</span>
+                    </button>
+
+                    <div class="notification-dropdown" id="notificationDropdown">
+
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                            <button id="markAllRead">Mark all as read</button>
+                        </div>
+
+                        <div id="notificationList"></div>
+
+                        <div class="notification-footer">
+                            <span>You're all caught up!</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-profile">
+                    <span>Admin</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <h1>Club Overview</h1>
+                    <p>View and manage all registered campus clubs.</p>
+                </div>
+
+                <button class="btn-primary" id="addClubBtn">
+                    + Create Club
+                </button>
+
+            </div>
+
+
+            <!-- CLUB STATISTICS -->
+            <section class="club-stats">
+
+                <div class="club-stat-card">
+                    <h3>Total Clubs</h3>
+                    <p id="totalClubs">0</p>
+                </div>
+
+                <div class="club-stat-card">
+                    <h3>Active Clubs</h3>
+                    <p id="activeClubs">0</p>
+                </div>
+
+                <div class="club-stat-card">
+                    <h3>Pending Requests</h3>
+                    <p id="pendingRequests">0</p>
+                </div>
+
+                <div class="club-stat-card">
+                    <h3>Total Members</h3>
+                    <p id="totalClubMembers">0</p>
+                </div>
+
+            </section>
+
+
+            <!-- CLUB MANAGEMENT SECTION -->
+            <section class="clubs-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Registered Clubs</h2>
+                        <p>Manage club information and membership activities.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="clubs-controls">
+
+                    <input
+                        type="text"
+                        id="clubSearch"
+                        placeholder="Search clubs..."
+                    >
+
+                    <select id="clubCategoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Academic">Academic</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Technical">Technical</option>
+                        <option value="Social">Social</option>
+                    </select>
+
+                    <select id="clubStatusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+
+                <!-- CLUB TABLE -->
+                <div class="table-container">
+
+                    <table class="clubs-table">
+
+                        <thead>
+                            <tr>
+                                <th>Club Name</th>
+                                <th>Category</th>
+                                <th>Faculty Advisor</th>
+                                <th>Members</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="clubsTableBody">
+                            <!-- JavaScript will render club records here -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- CLUB REGISTRATION REQUESTS -->
+            <section class="clubs-section requests-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Club Registration Requests</h2>
+                        <p>Review and respond to new club registration applications.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- REQUEST TABLE -->
+                <div class="table-container">
+
+                    <table class="clubs-table">
+
+                        <thead>
+                            <tr>
+                                <th>Club Name</th>
+                                <th>Requested By</th>
+                                <th>Category</th>
+                                <th>Submission Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="clubRequestsTableBody">
+                            <!-- JavaScript will render registration requests here -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADD / EDIT CLUB MODAL -->
+    <div class="modal-overlay" id="clubModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 id="clubModalTitle">Create Club</h2>
+
+                <button type="button" id="closeClubModal">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <form id="clubForm">
+
+                <div class="form-group">
+                    <label for="clubName">Club Name</label>
+                    <input
+                        type="text"
+                        id="clubName"
+                        placeholder="Enter club name"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="clubCategory">Category</label>
+
+                    <select id="clubCategory" required>
+                        <option value="">Select category</option>
+                        <option value="Academic">Academic</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Technical">Technical</option>
+                        <option value="Social">Social</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="clubAdvisor">Faculty Advisor</label>
+                    <input
+                        type="text"
+                        id="clubAdvisor"
+                        placeholder="Enter faculty advisor name"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="clubDescription">Club Description</label>
+                    <textarea
+                        id="clubDescription"
+                        rows="4"
+                        placeholder="Describe the club..."
+                        required
+                    ></textarea>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="clubStatus">Club Status</label>
+
+                    <select id="clubStatus" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancelClubModal"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-primary"
+                        id="saveClubBtn"
+                    >
+                        Save Club
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- VIEW CLUB MODAL -->
+    <div class="modal-overlay" id="viewClubModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Club Details</h2>
+
+                <button type="button" id="closeViewClubModal">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <div class="club-details">
+
+                <h3 id="viewClubName"></h3>
+
+                <p id="viewClubDescription"></p>
+
+                <p>
+                    <strong>Category:</strong>
+                    <span id="viewClubCategory"></span>
+                </p>
+
+                <p>
+                    <strong>Faculty Advisor:</strong>
+                    <span id="viewClubAdvisor"></span>
+                </p>
+
+                <p>
+                    <strong>Members:</strong>
+                    <span id="viewClubMembers"></span>
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span id="viewClubStatus"></span>
+                </p>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="closeClubDetails"
+                >
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- REQUEST DETAILS MODAL -->
+    <div class="modal-overlay" id="clubRequestModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Registration Request</h2>
+
+                <button type="button" id="closeClubRequestModal">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <div class="club-details">
+
+                <h3 id="requestClubName"></h3>
+
+                <p>
+                    <strong>Requested By:</strong>
+                    <span id="requestSubmittedBy"></span>
+                </p>
+
+                <p>
+                    <strong>Category:</strong>
+                    <span id="requestCategory"></span>
+                </p>
+
+                <p>
+                    <strong>Description:</strong>
+                </p>
+
+                <p id="requestDescription"></p>
+
+                <p>
+                    <strong>Submission Date:</strong>
+                    <span id="requestDate"></span>
+                </p>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="closeRequestDetails"
+                >
+                    Close
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-primary"
+                    id="approveRequestBtn"
+                >
+                    Approve
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="rejectRequestBtn"
+                >
+                    Reject
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="../../assets/js/clubs.js"></script>
+
 </body>
 </html>
