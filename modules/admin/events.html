@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clubs Management | Campus Flow</title>
+
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+    <link rel="stylesheet" href="../../assets/css/events.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Campus Flow</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="users.html">User Management</a></li>
+                <li><a href="announcements.html">Announcements</a></li>
+                <li><a href="clubs.html">Clubs</a></li>
+                <li><a href="events.html" class="active">Events</a></li>
+                <li><a href="#">Facilities</a></li>
+                <li><a href="#">Complaints</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </nav>
+
+    </aside>
+
+
+    <div class="dashboard-container">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <h1>Events Management</h1>
+                <p>Manage campus events, schedules and registrations.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <!-- NOTIFICATIONS -->
+                <div class="notification-wrapper">
+
+                    <button class="notification-btn" id="notificationBtn">
+                        Notifications
+                        <span class="notification-count" id="notificationCount">3</span>
+                    </button>
+
+                    <div class="notification-dropdown" id="notificationDropdown">
+
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                            <button id="markAllRead">Mark all as read</button>
+                        </div>
+
+                        <div id="notificationList"></div>
+
+                        <div class="notification-footer">
+                            <span>You're all caught up!</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-profile">
+                    <span>Admin</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            
+            <!-- ======================================
+                EVENTS MANAGEMENT PAGE
+            ====================================== -->
+
+            <div class="page-heading">
+                
+                <button class="primary-btn" id="addEventBtn">
+                    + Create Event
+                </button>
+            </div>
+
+
+<!-- ======================================
+     EVENT STATISTICS
+====================================== -->
+
+<div class="event-stats">
+
+    <div class="event-stat-card">
+        <h3>Total Events</h3>
+        <p id="totalEvents">0</p>
+    </div>
+
+    <div class="event-stat-card">
+        <h3>Upcoming Events</h3>
+        <p id="upcomingEvents">0</p>
+    </div>
+
+    <div class="event-stat-card">
+        <h3>Published Events</h3>
+        <p id="publishedEvents">0</p>
+    </div>
+
+    <div class="event-stat-card">
+        <h3>Total Registrations</h3>
+        <p id="totalRegistrations">0</p>
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     EVENTS TABLE
+====================================== -->
+
+<section class="events-section">
+
+    <div class="section-header">
+        <div>
+            <h2>Campus Events</h2>
+            <p>View and manage all campus events.</p>
+        </div>
+    </div>
+
+    <div class="events-controls">
+
+        <input
+            type="text"
+            id="eventSearch"
+            placeholder="Search events..."
+        >
+
+        <select id="eventCategoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Academic">Academic</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Sports">Sports</option>
+            <option value="Technical">Technical</option>
+            <option value="Social">Social</option>
+            <option value="Workshop">Workshop</option>
+        </select>
+
+        <select id="eventStatusFilter">
+            <option value="all">All Statuses</option>
+            <option value="Published">Published</option>
+            <option value="Draft">Draft</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+    </div>
+
+    <div class="table-container">
+
+        <table class="events-table">
+
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Registrations</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="eventsTableBody">
+                <!-- JavaScript will populate this -->
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================
+     CREATE / EDIT EVENT MODAL
+====================================== -->
+
+<div class="modal-overlay" id="eventModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="eventModalTitle">Create New Event</h2>
+
+            <button type="button" class="close-modal"
+                id="closeEventModal">
+                &times;
+            </button>
+        </div>
+
+        <form id="eventForm">
+
+            <div class="form-group">
+                <label for="eventName">Event Name</label>
+                <input
+                    type="text"
+                    id="eventName"
+                    placeholder="Enter event name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="eventCategory">Category</label>
+                <select id="eventCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Technical">Technical</option>
+                    <option value="Social">Social</option>
+                    <option value="Workshop">Workshop</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="eventDescription">Description</label>
+                <textarea
+                    id="eventDescription"
+                    rows="4"
+                    placeholder="Describe the event..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="eventDate">Event Date</label>
+                    <input
+                        type="date"
+                        id="eventDate"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="eventVenue">Venue</label>
+                    <input
+                        type="text"
+                        id="eventVenue"
+                        placeholder="Enter venue"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="eventStartTime">Start Time</label>
+                    <input
+                        type="time"
+                        id="eventStartTime"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="eventEndTime">End Time</label>
+                    <input
+                        type="time"
+                        id="eventEndTime"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="eventCapacity">Maximum Participants</label>
+                    <input
+                        type="number"
+                        id="eventCapacity"
+                        min="1"
+                        placeholder="Enter capacity"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="eventStatus">Status</label>
+                    <select id="eventStatus" required>
+                        <option value="Published">Published</option>
+                        <option value="Draft">Draft</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelEventModal">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                    id="saveEventBtn">
+                    Save Event
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     VIEW EVENT DETAILS MODAL
+====================================== -->
+
+<div class="modal-overlay" id="viewEventModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Event Details</h2>
+
+            <button type="button" class="close-modal"
+                id="closeViewEventModal">
+                &times;
+            </button>
+        </div>
+
+        <div class="event-details">
+
+            <div class="detail-group">
+                <label>Event Name</label>
+                <p id="viewEventName"></p>
+            </div>
+
+            <div class="detail-group">
+                <label>Category</label>
+                <p id="viewEventCategory"></p>
+            </div>
+
+            <div class="detail-group">
+                <label>Description</label>
+                <p id="viewEventDescription"></p>
+            </div>
+
+            <div class="detail-group">
+                <label>Date</label>
+                <p id="viewEventDate"></p>
+            </div>
+
+            <div class="detail-group">
+                <label>Time</label>
+                <p id="viewEventTime"></p>
+            </div>
+
+            <div class="detail-group">
+                <label>Venue</label>
+                <p id="viewEventVenue"></p>
+            </div>
+
+            <div class="detail-group">
+                <label>Maximum Participants</label>
+                <p id="viewEventCapacity"></p>
+            </div>
+
+            <div class="detail-group">
+                <label>Registrations</label>
+                <p id="viewEventRegistrations"></p>
+            </div>
+
+            <div class="detail-group">
+                <label>Status</label>
+                <p id="viewEventStatus"></p>
+            </div>
+
+        </div>
+
+        <div class="modal-actions">
+            <button
+                type="button"
+                class="cancel-btn"
+                id="closeEventDetails">
+                Close
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     EVENT REGISTRATIONS MODAL
+====================================== -->
+
+    <div class="modal-overlay" id="eventRegistrationsModal">
+
+        <div class="modal-content registration-modal">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Event Registrations</h2>
+                    <p id="registrationEventName"></p>
+                </div>
+
+                <button type="button" class="close-modal"
+                    id="closeRegistrationsModal">
+                    &times;
+                </button>
+            </div>
+
+            <div class="registration-summary">
+                <div>
+                    <h3>Total Registered</h3>
+                    <p id="registrationCount">0</p>
+                </div>
+
+                <div>
+                    <h3>Available Seats</h3>
+                    <p id="availableSeats">0</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+
+                <table class="events-table">
+
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Student ID</th>
+                            <th>Email</th>
+                            <th>Registration Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="registrationsTableBody">
+                        <!-- JavaScript will populate this -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="modal-actions">
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="closeRegistrationDetails">
+                    Close
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+        </main>
+
+    </div>
+
+    <script src="../../assets/js/events.js"></script>
+
+</body>
+</html>
