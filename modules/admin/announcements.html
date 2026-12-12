@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | Campus Flow</title>
+
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+    <link rel="stylesheet" href="../../assets/css/announcements.css">
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>Campus Flow</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="users.html">User Management</a></li>
+                <li><a href="announcements.html" class="active">Announcements</a></li>
+                <li><a href="#">Clubs</a></li>
+                <li><a href="#">Events</a></li>
+                <li><a href="#">Facilities</a></li>
+                <li><a href="#">Complaints</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+<div class="dashboard-container">
+
+            <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1>Announcements</h1>
+                <p>Manage campus announcements</p>
+            </div>
+
+            <div class="topbar-right">
+                <!-- Reuse the notification component from users.html -->
+                <div class="notification-wrapper">
+                    <button class="notification-btn" id="notificationBtn">
+                        Notifications
+                        <span class="notification-count" id="notificationCount">3</span>
+                    </button>
+
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                            <button id="markAllRead">Mark all as read</button>
+                        </div>
+
+                        <div id="notificationList"></div>
+
+                        <div class="notification-footer">
+                            <span>You're all caught up!</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-profile">
+                    <span>Admin</span>
+                </div>
+            </div>
+        </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- ANNOUNCEMENT STATISTICS -->
+        <section class="announcement-stats">
+
+            <div class="stat-card">
+                <h3>Total Announcements</h3>
+                <p id="totalAnnouncements">4</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Published</h3>
+                <p id="publishedAnnouncements">3</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Drafts</h3>
+                <p id="draftAnnouncements">1</p>
+            </div>
+
+        </section>
+
+        <!-- ANNOUNCEMENT MANAGEMENT -->
+        <section class="announcement-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>All Announcements</h2>
+                    <p>Create and manage campus announcements.</p>
+                </div>
+
+                <button class="btn-primary" id="addAnnouncementBtn">
+                    + Create Announcement
+                </button>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="announcement-controls">
+
+                <input
+                    type="text"
+                    id="announcementSearch"
+                    placeholder="Search announcements..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="Published">Published</option>
+                    <option value="Draft">Draft</option>
+                </select>
+
+                <select id="audienceFilter">
+                    <option value="all">All Audiences</option>
+                    <option value="Everyone">Everyone</option>
+                    <option value="Students">Students</option>
+                    <option value="Faculty">Faculty</option>
+                </select>
+
+            </div>
+
+            <!-- ANNOUNCEMENT TABLE -->
+            <div class="table-container">
+
+                <table class="announcement-table">
+
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Audience</th>
+                            <th>Publish Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="announcementTableBody">
+
+                        <tr>
+                            <td>Semester Registration Notice</td>
+                            <td>Students</td>
+                            <td>Dec 08, 2026</td>
+                            <td><span class="status published">Published</span></td>
+                            <td>
+                                <button class="action-btn" data-action="view">View</button>
+                                <button class="action-btn" data-action="edit">Edit</button>
+                                <button class="action-btn" data-action="delete">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Faculty Meeting Schedule</td>
+                            <td>Faculty</td>
+                            <td>Dec 07, 2026</td>
+                            <td><span class="status published">Published</span></td>
+                            <td>
+                                <button class="action-btn" data-action="view">View</button>
+                                <button class="action-btn" data-action="edit">Edit</button>
+                                <button class="action-btn" data-action="delete">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Campus Cultural Festival</td>
+                            <td>Everyone</td>
+                            <td>Dec 05, 2026</td>
+                            <td><span class="status published">Published</span></td>
+                            <td>
+                                <button class="action-btn" data-action="view">View</button>
+                                <button class="action-btn" data-action="edit">Edit</button>
+                                <button class="action-btn" data-action="delete">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>New Library Guidelines</td>
+                            <td>Students</td>
+                            <td>Not published</td>
+                            <td><span class="status draft">Draft</span></td>
+                            <td>
+                                <button class="action-btn" data-action="view">View</button>
+                                <button class="action-btn" data-action="edit">Edit</button>
+                                <button class="action-btn" data-action="delete">Delete</button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+<!-- ANNOUNCEMENT MODAL -->
+<div class="modal-overlay" id="announcementModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="announcementModalTitle">Create Announcement</h2>
+            <button type="button" id="closeAnnouncementModal">&times;</button>
+        </div>
+
+        <form id="announcementForm">
+
+            <div class="form-group">
+                <label for="announcementTitle">Announcement Title</label>
+                <input
+                    type="text"
+                    id="announcementTitle"
+                    placeholder="Enter announcement title"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="announcementDescription">Description</label>
+                <textarea
+                    id="announcementDescription"
+                    rows="4"
+                    placeholder="Write announcement details..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="announcementAudience">Audience</label>
+                <select id="announcementAudience" required>
+                    <option value="">Select audience</option>
+                    <option value="Everyone">Everyone</option>
+                    <option value="Students">Students</option>
+                    <option value="Faculty">Faculty</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="announcementStatus">Status</label>
+                <select id="announcementStatus" required>
+                    <option value="Published">Published</option>
+                    <option value="Draft">Draft</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="cancelAnnouncement">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn-primary" id="saveAnnouncement">
+                    Save Announcement
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- VIEW ANNOUNCEMENT MODAL -->
+<div class="modal-overlay" id="viewAnnouncementModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Announcement Details</h2>
+            <button type="button" id="closeViewModal">&times;</button>
+        </div>
+
+        <div class="announcement-details">
+            <h3 id="viewAnnouncementTitle"></h3>
+            <p id="viewAnnouncementDescription"></p>
+
+            <p><strong>Audience:</strong> <span id="viewAnnouncementAudience"></span></p>
+            <p><strong>Publish Date:</strong> <span id="viewAnnouncementDate"></span></p>
+            <p><strong>Status:</strong> <span id="viewAnnouncementStatus"></span></p>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="cancel-btn" id="closeViewAnnouncement">
+                Close
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+</div>
+
+<script src="../../assets/js/announcements.js"></script>
+
+</body>
+</html>
