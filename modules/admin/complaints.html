@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clubs Management | Campus Flow</title>
+
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+    <link rel="stylesheet" href="../../assets/css/complaints.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Campus Flow</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="users.html">User Management</a></li>
+                <li><a href="announcements.html">Announcements</a></li>
+                <li><a href="clubs.html">Clubs</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="#">Facilities</a></li>
+                <li><a href="complaints.html" class="active">Complaints</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </nav>
+
+    </aside>
+
+
+    <div class="dashboard-container">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <h1>Complaints Management</h1>
+                <p>Manage and resolve student complaints.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <!-- NOTIFICATIONS -->
+                <div class="notification-wrapper">
+
+                    <button class="notification-btn" id="notificationBtn">
+                        Notifications
+                        <span class="notification-count" id="notificationCount">3</span>
+                    </button>
+
+                    <div class="notification-dropdown" id="notificationDropdown">
+
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                            <button id="markAllRead">Mark all as read</button>
+                        </div>
+
+                        <div id="notificationList"></div>
+
+                        <div class="notification-footer">
+                            <span>You're all caught up!</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-profile">
+                    <span>Admin</span>
+                </div>
+
+            </div>
+
+        </header>
+ 
+        <main class="main-content">
+
+            <!-- PAGE HEADING -->
+            <section class="page-heading">
+                <div>
+                    <h1>Complaint Management</h1>
+                    <p>Review, assign, and resolve campus complaints.</p>
+                </div>
+            </section>
+
+
+            <!-- COMPLAINT STATISTICS -->
+            <section class="complaint-stats">
+
+                <div class="complaint-stat-card">
+                    <h3>Total Complaints</h3>
+                    <p id="totalComplaints">0</p>
+                </div>
+
+                <div class="complaint-stat-card">
+                    <h3>Pending</h3>
+                    <p id="pendingComplaints">0</p>
+                </div>
+
+                <div class="complaint-stat-card">
+                    <h3>In Progress</h3>
+                    <p id="inProgressComplaints">0</p>
+                </div>
+
+                <div class="complaint-stat-card">
+                    <h3>Resolved</h3>
+                    <p id="resolvedComplaints">0</p>
+                </div>
+
+            </section>
+
+
+            <!-- COMPLAINT MANAGEMENT TABLE -->
+            <section class="complaints-section">
+
+                <div class="complaints-toolbar">
+
+                    <div class="toolbar-heading">
+                        <h2>All Complaints</h2>
+                        <p>View and manage complaints submitted by students and faculty.</p>
+                    </div>
+
+                    <div class="complaints-filters">
+
+                        <div class="search-box">
+                            <input
+                                type="text"
+                                id="complaintSearch"
+                                placeholder="Search complaints..."
+                            >
+                        </div>
+
+                        <div class="filter-box">
+                            <select id="complaintCategoryFilter">
+                                <option value="">All Categories</option>
+                                <option value="Facility">Facility</option>
+                                <option value="Academic">Academic</option>
+                                <option value="IT Support">IT Support</option>
+                                <option value="Cleanliness">Cleanliness</option>
+                                <option value="Security">Security</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-box">
+                            <select id="complaintPriorityFilter">
+                                <option value="">All Priorities</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-box">
+                            <select id="complaintStatusFilter">
+                                <option value="">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMPLAINT TABLE -->
+                <div class="table-container">
+
+                    <table class="complaints-table">
+
+                        <thead>
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Subject</th>
+                                <th>Submitted By</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Date Submitted</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="complaintsTableBody">
+                            <!-- JavaScript renders complaints here -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../../assets/js/common.js"></script>
+    <script src="../../assets/js/complaints.js"></script>
+
+</body>
+</html>
