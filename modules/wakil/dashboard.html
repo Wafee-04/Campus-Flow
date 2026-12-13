@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance Dashboard | Campus Flow</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="brand">Campus Flow</div>
+    <div class="brand-sub">Maintenance Staff Portal</div>
+
+    <div class="nav-label">Workspace</div>
+
+    <nav class="nav">
+        <a href="index.html" class="active">▦ Dashboard</a>
+        <a href="complaints.html">▤ All Complaints</a>
+        <a href="assigned-tasks.html">✓ Assigned Tasks</a>
+        <a href="pending-complaints.html">◷ Pending Complaints</a>
+        <a href="resolved-complaints.html">● Resolved Complaints</a>
+        <a href="reports.html">▥ Reports</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        Campus Flow<br>
+        Maintenance Staff Workspace
+    </div>
+</div>
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="top-title">Maintenance Dashboard</div>
+
+        <div class="top-right">
+            <span class="top-pill">Notifications</span>
+            <span class="role-pill">Maintenance Staff</span>
+        </div>
+    </header>
+
+    <section class="content">
+
+        <div class="welcome">
+            <h1>Welcome back!</h1>
+            <p>Monitor complaints and coordinate campus maintenance activities.</p>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="grid-two">
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h2>Recent Complaints</h2>
+                    <a class="link" href="complaints.html">View All</a>
+                </div>
+
+                <div id="recent" class="activity-list"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h2>Complaint Status</h2>
+                </div>
+
+                <div id="status-overview"></div>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <h2>Quick Access</h2>
+            </div>
+
+            <div class="quick-grid">
+                <a class="quick" href="complaints.html">
+                    View All Complaints
+                </a>
+
+                <a class="quick" href="assigned-tasks.html">
+                    Assigned Tasks
+                </a>
+
+                <a class="quick" href="pending-complaints.html">
+                    Pending Complaints
+                </a>
+
+                <a class="quick" href="reports.html">
+                    Generate Reports
+                </a>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src=".././assets/js/data.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+
+</body>
+</html>
