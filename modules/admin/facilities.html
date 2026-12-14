@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clubs Management | Campus Flow</title>
+
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+    <link rel="stylesheet" href="../../assets/css/facilities.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Campus Flow</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="users.html">User Management</a></li>
+                <li><a href="announcements.html">Announcements</a></li>
+                <li><a href="clubs.html">Clubs</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="facilities.html" class="active">Facilities</a></li>
+                <li><a href="complaints.html">Complaints</a></li>
+                <li><a href="settings.html">Settings</a></li>
+            </ul>
+        </nav>
+
+    </aside>
+
+
+    <div class="dashboard-container">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <h1>Facilities Management</h1>
+                <p>Manage campus facilities and resources.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <!-- NOTIFICATIONS -->
+                <div class="notification-wrapper">
+
+                    <button class="notification-btn" id="notificationBtn">
+                        Notifications
+                        <span class="notification-count" id="notificationCount">3</span>
+                    </button>
+
+                    <div class="notification-dropdown" id="notificationDropdown">
+
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                            <button id="markAllRead">Mark all as read</button>
+                        </div>
+
+                        <div id="notificationList"></div>
+
+                        <div class="notification-footer">
+                            <span>You're all caught up!</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-profile">
+                    <span>Admin</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+        
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Facilities Management</h1>
+                    <p>Manage campus buildings, rooms, and reservation requests.</p>
+                </div>
+
+                <button class="primary-btn" id="addFacilityBtn">
+                    <i class="fas fa-plus"></i>
+                    Add Facility
+                </button>
+            </div>
+
+            <!-- Statistics -->
+            <section class="facility-stats">
+
+                <div class="facility-stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div>
+                        <h3 id="totalFacilities">0</h3>
+                        <p>Total Facilities</p>
+                    </div>
+                </div>
+
+                <div class="facility-stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <div>
+                        <h3 id="availableFacilities">0</h3>
+                        <p>Available Rooms</p>
+                    </div>
+                </div>
+
+                <div class="facility-stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-door-closed"></i>
+                    </div>
+                    <div>
+                        <h3 id="occupiedFacilities">0</h3>
+                        <p>Occupied Rooms</p>
+                    </div>
+                </div>
+
+                <div class="facility-stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h3 id="pendingReservations">0</h3>
+                        <p>Pending Reservations</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Facilities Section -->
+            <section class="facilities-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Campus Facilities</h2>
+                        <p>View and manage registered campus rooms and facilities.</p>
+                    </div>
+                </div>
+
+                <div class="facilities-controls">
+
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input
+                            type="text"
+                            id="facilitySearch"
+                            placeholder="Search building or room..."
+                        >
+                    </div>
+
+                    <select id="buildingFilter">
+                        <option value="">All Buildings</option>
+                        <option value="Building A">Building A</option>
+                        <option value="Building B">Building B</option>
+                        <option value="Building C">Building C</option>
+                        <option value="Building D">Building D</option>
+                    </select>
+
+                    <select id="facilityTypeFilter">
+                        <option value="">All Facility Types</option>
+                        <option value="Classroom">Classroom</option>
+                        <option value="Computer Lab">Computer Lab</option>
+                        <option value="Laboratory">Laboratory</option>
+                        <option value="Auditorium">Auditorium</option>
+                        <option value="Meeting Room">Meeting Room</option>
+                    </select>
+
+                    <select id="facilityStatusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Available">Available</option>
+                        <option value="Occupied">Occupied</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+
+                </div>
+
+                <div class="table-container">
+                    <table class="facilities-table">
+                        <thead>
+                            <tr>
+                                <th>Building</th>
+                                <th>Room</th>
+                                <th>Type</th>
+                                <th>Floor</th>
+                                <th>Capacity</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="facilitiesTableBody">
+                            <!-- JavaScript renders facilities here -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Reservation Requests -->
+            <section class="facilities-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Reservation Requests</h2>
+                        <p>Review and manage campus room reservation requests.</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="facilities-table">
+                        <thead>
+                            <tr>
+                                <th>Requester</th>
+                                <th>Room</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Purpose</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reservationsTableBody">
+                            <!-- JavaScript renders reservations here -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+        </main>
+    </div>
+    <!-- Add/Edit Facility Modal -->
+    <div class="modal-overlay" id="facilityModal">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="facilityModalTitle">Add Facility</h2>
+                    <p>Enter the facility information below.</p>
+                </div>
+                <button class="modal-close" id="closeFacilityModal">&times;</button>
+            </div>
+
+            <form id="facilityForm">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="facilityBuilding">Building</label>
+                        <select id="facilityBuilding" required>
+                            <option value="">Select Building</option>
+                            <option value="Building A">Building A</option>
+                            <option value="Building B">Building B</option>
+                            <option value="Building C">Building C</option>
+                            <option value="Building D">Building D</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="facilityRoom">Room Number / Name</label>
+                        <input type="text" id="facilityRoom"
+                            placeholder="e.g. 301 or Lab 2" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="facilityType">Facility Type</label>
+                        <select id="facilityType" required>
+                            <option value="">Select Type</option>
+                            <option value="Classroom">Classroom</option>
+                            <option value="Computer Lab">Computer Lab</option>
+                            <option value="Laboratory">Laboratory</option>
+                            <option value="Auditorium">Auditorium</option>
+                            <option value="Meeting Room">Meeting Room</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="facilityFloor">Floor</label>
+                        <input type="number" id="facilityFloor"
+                            min="0" placeholder="e.g. 3" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="facilityCapacity">Capacity</label>
+                        <input type="number" id="facilityCapacity"
+                            min="1" placeholder="Maximum people" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="facilityStatus">Availability Status</label>
+                        <select id="facilityStatus" required>
+                            <option value="Available">Available</option>
+                            <option value="Occupied">Occupied</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="facilityEquipment">Equipment / Facilities</label>
+                    <textarea id="facilityEquipment"
+                            rows="3"
+                            placeholder="e.g. Projector, computers, air conditioning"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn"
+                            id="cancelFacilityModal">Cancel</button>
+                    <button type="submit" class="primary-btn"
+                            id="saveFacilityBtn">Save Facility</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+
+    <!-- View Facility Modal -->
+    <div class="modal-overlay" id="viewFacilityModal">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="viewFacilityName">Facility Details</h2>
+                    <p>View complete facility information.</p>
+                </div>
+                <button class="modal-close" id="closeViewFacilityModal">&times;</button>
+            </div>
+
+            <div class="facility-details">
+
+                <div class="detail-item">
+                    <span>Building</span>
+                    <strong id="viewFacilityBuilding"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Room</span>
+                    <strong id="viewFacilityRoom"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Type</span>
+                    <strong id="viewFacilityType"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Floor</span>
+                    <strong id="viewFacilityFloor"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Capacity</span>
+                    <strong id="viewFacilityCapacity"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Status</span>
+                    <strong id="viewFacilityStatus"></strong>
+                </div>
+
+                <div class="detail-item full-width">
+                    <span>Equipment / Facilities</span>
+                    <strong id="viewFacilityEquipment"></strong>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button class="secondary-btn" id="closeFacilityDetails">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Reservation Details Modal -->
+    <div class="modal-overlay" id="reservationModal">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Reservation Details</h2>
+                    <p>Review the room reservation request.</p>
+                </div>
+                <button class="modal-close" id="closeReservationModal">&times;</button>
+            </div>
+
+            <div class="facility-details">
+
+                <div class="detail-item">
+                    <span>Requester</span>
+                    <strong id="reservationRequester"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Room</span>
+                    <strong id="reservationRoom"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Date</span>
+                    <strong id="reservationDate"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Time</span>
+                    <strong id="reservationTime"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Purpose</span>
+                    <strong id="reservationPurpose"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Status</span>
+                    <strong id="reservationStatus"></strong>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button class="secondary-btn" id="closeReservationDetails">
+                    Close
+                </button>
+                <button class="danger-btn" id="rejectReservationBtn">
+                    Reject
+                </button>
+                <button class="primary-btn" id="approveReservationBtn">
+                    Approve
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../../assets/js/facilities.js"></script>
+
+</body>
+</html>
