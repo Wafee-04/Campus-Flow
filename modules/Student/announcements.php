@@ -1,3 +1,59 @@
+<?php
+require_once __DIR__ . '/../../Config/database.php';
+
+$studentID = 1;
+
+$studentRoleID = 0;
+$roleResult = $conn->query("SELECT roleID FROM Roles WHERE roleName = 'Student'");
+if ($roleResult && $roleRow = $roleResult->fetch_assoc()) {
+    $studentRoleID = (int) $roleRow['roleID'];
+}
+
+$announcements = [];
+$stmt = $conn->prepare(
+    "SELECT DISTINCT a.title, a.category, a.content, a.publishedAt
+     FROM Announcements AS a
+     INNER JOIN AnnouncementAudience AS aa
+        ON a.announcementID = aa.announcementID
+     WHERE a.announcementStatus = 'Published'
+       AND aa.roleID = ?
+     ORDER BY a.publishedAt DESC"
+);
+$stmt->bind_param("i", $studentRoleID);
+$stmt->execute();
+$stmt->bind_result($title, $category, $content, $publishedAt);
+
+while ($stmt->fetch()) {
+    $announcements[] = [
+        'title' => $title,
+        'category' => $category,
+        'content' => $content,
+        'publishedAt' => $publishedAt
+    ];
+}
+$stmt->close();
+
+$notifications = [];
+$stmt = $conn->prepare(
+    "SELECT notificationMessage
+     FROM Notifications
+     WHERE userID = ?
+     ORDER BY createdAt DESC
+     LIMIT 5"
+);
+$stmt->bind_param("i", $studentID);
+$stmt->execute();
+$stmt->bind_result($notificationMessage);
+
+while ($stmt->fetch()) {
+    $notifications[] = $notificationMessage;
+}
+$stmt->close();
+
+function e($value) {
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,19 +83,23 @@
   </aside>
 
   <main class="main-area">
-      <header class="topbar">
-        <h1>Student Dashboard</h1>
-        <div class="topbar-actions">
-          <button class="notification-button" id="notificationButton" type="button">Notifications</button>
-          <span class="role-badge">Student</span>
-          <div class="notification-popover" id="notificationPopover" hidden>
-            <h3>Notifications</h3>
-            <p>Registration for Tech Fest is Open</p>
-            <p>Campus maintenance schedule updated</p>
-            <p>Club membership applications are open</p>
-          </div>
+    <header class="topbar">
+      <h1>Student Dashboard</h1>
+      <div class="topbar-actions">
+        <button class="notification-button" id="notificationButton" type="button">Notifications</button>
+        <span class="role-badge">Student</span>
+        <div class="notification-popover" id="notificationPopover" hidden>
+          <h3>Notifications</h3>
+          <?php if (count($notifications) > 0): ?>
+            <?php foreach ($notifications as $notification): ?>
+              <p><?php echo e($notification); ?></p>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <p>No notifications yet.</p>
+          <?php endif; ?>
         </div>
-      </header>
+      </div>
+    </header>
 
     <section class="dashboard-content announcements-content">
       <div class="page-heading">
@@ -62,35 +122,37 @@
       </div>
 
       <div class="announcement-list" id="announcementList">
-        <article class="announcement-card" data-category="events">
-          <div class="announcement-topline"><span class="announcement-category category-events">Events</span><time datetime="2026-11-17">17 Nov 2026</time></div>
-          <h3>Registration for Tech Fest is Open</h3>
-          <p>Registration is now open for the upcoming Tech Fest. Students interested in participating can check the event details and registration information.</p>
-          <a href="events.php" class="announcement-link">Explore Events <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="announcement-card" data-category="maintenance">
-          <div class="announcement-topline"><span class="announcement-category category-maintenance">Maintenance</span><time datetime="2026-11-15">15 Nov 2026</time></div>
-          <h3>Campus Maintenance Schedule Updated</h3>
-          <p>The campus maintenance schedule has been updated. Please check the latest information before planning to use campus facilities.</p>
-          <a href="facilities-rooms.php" class="announcement-link">View Facilities <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="announcement-card" data-category="clubs">
-          <div class="announcement-topline"><span class="announcement-category category-clubs">Clubs</span><time datetime="2026-11-12">12 Nov 2026</time></div>
-          <h3>Club Membership Applications Are Open</h3>
-          <p>Students can now explore campus clubs and review the available membership opportunities.</p>
-          <a href="clubs.php" class="announcement-link">Browse Clubs <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="announcement-card" data-category="academic">
-          <div class="announcement-topline"><span class="announcement-category category-academic">Academic</span><time datetime="2026-11-10">10 Nov 2026</time></div>
-          <h3>Academic Notice</h3>
-          <p>Please check the official university channels for the latest academic updates and instructions.</p>
-          <span class="announcement-link announcement-link-muted">Campus Notice</span>
-        </article>
+        <?php foreach ($announcements as $announcement): ?>
+          <?php
+            $categorySlug = strtolower(trim($announcement['category']));
+            $categorySlug = preg_replace('/[^a-z0-9]+/', '-', $categorySlug);
+            $categoryLabel = htmlspecialchars($announcement['category'], ENT_QUOTES, 'UTF-8');
+          ?>
+          <article class="announcement-card" data-category="<?php echo e($categorySlug); ?>">
+            <div class="announcement-topline">
+              <span class="announcement-category category-<?php echo e($categorySlug); ?>"><?php echo $categoryLabel; ?></span>
+              <time datetime="<?php echo e(date('Y-m-d', strtotime($announcement['publishedAt']))); ?>">
+                <?php echo e(date('d M Y', strtotime($announcement['publishedAt']))); ?>
+              </time>
+            </div>
+            <h3><?php echo e($announcement['title']); ?></h3>
+            <p><?php echo e($announcement['content']); ?></p>
+            <?php if ($categorySlug === 'events'): ?>
+              <a href="events.php" class="announcement-link">Explore Events <span aria-hidden="true">→</span></a>
+            <?php elseif ($categorySlug === 'maintenance'): ?>
+              <a href="facilities-rooms.php" class="announcement-link">View Facilities <span aria-hidden="true">→</span></a>
+            <?php elseif ($categorySlug === 'clubs'): ?>
+              <a href="clubs.php" class="announcement-link">Browse Clubs <span aria-hidden="true">→</span></a>
+            <?php else: ?>
+              <span class="announcement-link announcement-link-muted">Campus Notice</span>
+            <?php endif; ?>
+          </article>
+        <?php endforeach; ?>
       </div>
-      <p class="empty-message" id="emptyMessage" hidden>No announcements match your search.</p>
+
+      <p class="empty-message" id="emptyMessage" <?php echo count($announcements) > 0 ? 'hidden' : ''; ?>>
+        No announcements have been published for students yet.
+      </p>
     </section>
   </main>
 </div>
