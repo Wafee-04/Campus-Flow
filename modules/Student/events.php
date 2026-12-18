@@ -1,3 +1,136 @@
+<?php
+require_once __DIR__ . '/../../Config/database.php';
+
+$studentID = 1; // Temporary until the login/session module is connected.
+$message = '';
+$messageType = 'success';
+
+function e($value) {
+    return htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8');
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['eventID'], $_POST['action'])) {
+    $eventID = (int)$_POST['eventID'];
+    $action = $_POST['action'];
+
+    if ($eventID > 0 && ($action === 'register' || $action === 'cancel')) {
+        if ($action === 'register') {
+            $check = $conn->prepare(
+                "SELECT eventStatus, eventDate, registrationDeadline, registrationCapacity,
+                        (SELECT COUNT(*) FROM EventRegistration er
+                         WHERE er.eventID = Events.eventID
+                         AND er.registrationStatus = 'Registered') AS registeredTotal
+                 FROM Events WHERE eventID = ?"
+            );
+            $check->bind_param("i", $eventID);
+            $check->execute();
+            $check->bind_result($eventStatus, $eventDate, $deadline, $capacity, $registeredTotal);
+
+            if ($check->fetch()) {
+                $check->close();
+
+                if ($eventStatus !== 'Scheduled' || $eventDate < date('Y-m-d')) {
+                    $message = 'This event is no longer available for registration.';
+                    $messageType = 'error';
+                } elseif ($deadline !== null && strtotime($deadline) < time()) {
+                    $message = 'The registration deadline has passed.';
+                    $messageType = 'error';
+                } elseif ($capacity !== null && $registeredTotal >= $capacity) {
+                    $message = 'This event has reached its registration capacity.';
+                    $messageType = 'error';
+                } else {
+                    $save = $conn->prepare(
+                        "INSERT INTO EventRegistration (eventID, userID, registrationStatus)
+                         VALUES (?, ?, 'Registered')
+                         ON DUPLICATE KEY UPDATE registrationStatus = 'Registered',
+                                                 registrationDate = CURRENT_TIMESTAMP"
+                    );
+                    $save->bind_param("ii", $eventID, $studentID);
+                    if ($save->execute()) {
+                        $message = 'You have successfully registered for the event.';
+                    } else {
+                        $message = 'Registration could not be completed. Please try again.';
+                        $messageType = 'error';
+                    }
+                    $save->close();
+                }
+            } else {
+                $check->close();
+                $message = 'Event not found.';
+                $messageType = 'error';
+            }
+        } else {
+            $cancel = $conn->prepare(
+                "UPDATE EventRegistration
+                 SET registrationStatus = 'Cancelled'
+                 WHERE eventID = ? AND userID = ? AND registrationStatus = 'Registered'"
+            );
+            $cancel->bind_param("ii", $eventID, $studentID);
+            if ($cancel->execute() && $cancel->affected_rows > 0) {
+                $message = 'Your event registration has been cancelled.';
+            } else {
+                $message = 'No active registration was found for this event.';
+                $messageType = 'error';
+            }
+            $cancel->close();
+        }
+    }
+
+    header('Location: events.php' . ($message !== '' ? '?notice=' . urlencode($message) . '&type=' . urlencode($messageType) : ''));
+    exit();
+}
+
+if (isset($_GET['notice'])) {
+    $message = (string)$_GET['notice'];
+    $messageType = isset($_GET['type']) && $_GET['type'] === 'error' ? 'error' : 'success';
+}
+
+$events = [];
+$sql = "SELECT e.eventID, e.eventTitle, e.eventDetails, e.eventDate, e.eventStart,
+               e.eventEnd, e.eventLocation, e.registrationDeadline,
+               e.registrationCapacity,
+               (SELECT COUNT(*) FROM EventRegistration er
+                WHERE er.eventID = e.eventID
+                AND er.registrationStatus = 'Registered') AS registeredTotal,
+               (SELECT COUNT(*) FROM EventRegistration mine
+                WHERE mine.eventID = e.eventID AND mine.userID = ?
+                AND mine.registrationStatus = 'Registered') AS isRegistered
+        FROM Events e
+        WHERE e.eventStatus = 'Scheduled' AND e.eventDate >= CURDATE()
+        ORDER BY e.eventDate ASC, e.eventStart ASC";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $studentID);
+$stmt->execute();
+$stmt->bind_result(
+    $eventID, $eventTitle, $eventDetails, $eventDate, $eventStart,
+    $eventEnd, $eventLocation, $registrationDeadline,
+    $registrationCapacity, $registeredTotal, $isRegistered
+);
+
+while ($stmt->fetch()) {
+    $events[] = [
+        'eventID' => $eventID,
+        'eventTitle' => $eventTitle,
+        'eventDetails' => $eventDetails,
+        'eventDate' => $eventDate,
+        'eventStart' => $eventStart,
+        'eventEnd' => $eventEnd,
+        'eventLocation' => $eventLocation,
+        'registrationDeadline' => $registrationDeadline,
+        'registrationCapacity' => $registrationCapacity,
+        'registeredTotal' => $registeredTotal,
+        'isRegistered' => $isRegistered
+    ];
+}
+$stmt->close();
+
+$myRegisteredCount = 0;
+foreach ($events as $event) {
+    if ((int)$event['isRegistered'] > 0) {
+        $myRegisteredCount++;
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,10 +143,7 @@
 <body>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <h2>Campus Flow</h2>
-      <p>Student Portal</p>
-    </div>
+    <div class="brand"><h2>Campus Flow</h2><p>Student Portal</p></div>
     <nav class="side-nav" aria-label="Student navigation">
       <a class="nav-link" href="index.php">Dashboard</a>
       <a class="nav-link" href="announcements.php">Announcements</a>
@@ -35,12 +165,7 @@
       <div class="topbar-actions">
         <button class="notification-button" id="notificationButton" type="button">Notifications</button>
         <span class="role-badge">Student</span>
-        <div class="notification-popover" id="notificationPopover" hidden>
-          <h3>Notifications</h3>
-          <p>Registration for Tech Fest is Open</p>
-          <p>Campus maintenance schedule updated</p>
-          <p>Club membership applications are open</p>
-        </div>
+        <div class="notification-popover" id="notificationPopover" hidden><h3>Notifications</h3><p>No event notifications are displayed here yet.</p></div>
       </div>
     </header>
 
@@ -52,9 +177,13 @@
         </div>
         <div class="registered-summary">
           <span>My Registered Events</span>
-          <strong id="registeredCount">00</strong>
+          <strong id="registeredCount"><?= str_pad((string)$myRegisteredCount, 2, '0', STR_PAD_LEFT) ?></strong>
         </div>
       </div>
+
+      <?php if ($message !== ''): ?>
+        <p class="events-note" role="status"><?= e($message) ?></p>
+      <?php endif; ?>
 
       <div class="events-toolbar">
         <label class="event-search" for="eventSearch">
@@ -62,11 +191,7 @@
           <input type="search" id="eventSearch" placeholder="Search events..." autocomplete="off">
         </label>
         <select id="eventCategory" aria-label="Filter events by category">
-          <option value="all">All Categories</option>
-          <option value="technology">Technology</option>
-          <option value="academic">Academic</option>
-          <option value="cultural">Cultural</option>
-          <option value="career">Career</option>
+          <option value="all">All Events</option>
         </select>
         <select id="registrationFilter" aria-label="Filter events by registration status">
           <option value="all">All Events</option>
@@ -77,127 +202,74 @@
 
       <div class="events-results">
         <h3>Upcoming Events</h3>
-        <span id="resultsText">Showing 6 events</span>
+        <span id="resultsText">Showing <?= count($events) ?> events</span>
       </div>
 
       <div class="events-grid" id="eventsGrid">
-        <article class="event-card" data-category="technology" data-search="tech fest technology innovation exhibition project showcase" data-event-id="tech-fest" data-registered="false">
-          <div class="event-banner technology-banner"><span>TECHNOLOGY</span><strong>TF</strong></div>
-          <div class="event-card-body">
-            <div class="event-date"><strong>12</strong><span>DEC<br>2026</span></div>
-            <div class="event-main">
-              <h3>Tech Fest 2026</h3>
-              <p>A campus technology festival featuring student projects, innovation showcases and technology activities.</p>
+        <?php foreach ($events as $event):
+          $title = $event['eventTitle'];
+          $description = $event['eventDetails'] ?: 'No additional event details have been provided.';
+          $date = new DateTime($event['eventDate']);
+          $start = date('h:i A', strtotime($event['eventStart']));
+          $end = date('h:i A', strtotime($event['eventEnd']));
+          $searchText = strtolower($title . ' ' . $description . ' ' . $event['eventLocation']);
+          $registered = (int)$event['isRegistered'] > 0;
+          $full = $event['registrationCapacity'] !== null && (int)$event['registeredTotal'] >= (int)$event['registrationCapacity'] && !$registered;
+        ?>
+          <article class="event-card"
+            data-category="all"
+            data-search="<?= e($searchText) ?>"
+            data-event-id="<?= (int)$event['eventID'] ?>"
+            data-registered="<?= $registered ? 'true' : 'false' ?>">
+            <div class="event-banner technology-banner">
+              <span>CAMPUS EVENT</span><strong>EV</strong>
             </div>
-          </div>
-          <div class="event-meta">
-            <span>◷ 10:00 AM – 04:00 PM</span>
-            <span>⌖ Main Campus</span>
-          </div>
-          <div class="event-actions">
-            <button class="details-button" type="button" data-detail="tech-fest">View Details</button>
-            <button class="register-button" type="button" data-register="tech-fest">Register</button>
-          </div>
-        </article>
-
-        <article class="event-card" data-category="technology" data-search="programming contest coding competition algorithm" data-event-id="programming-contest" data-registered="false">
-          <div class="event-banner programming-banner"><span>TECHNOLOGY</span><strong>PC</strong></div>
-          <div class="event-card-body">
-            <div class="event-date"><strong>18</strong><span>DEC<br>2026</span></div>
-            <div class="event-main">
-              <h3>Programming Contest</h3>
-              <p>Test problem-solving and programming skills through a student coding competition.</p>
+            <div class="event-card-body">
+              <div class="event-date">
+                <strong><?= $date->format('d') ?></strong>
+                <span><?= strtoupper($date->format('M')) ?><br><?= $date->format('Y') ?></span>
+              </div>
+              <div class="event-main">
+                <h3><?= e($title) ?></h3>
+                <p><?= e($description) ?></p>
+              </div>
             </div>
-          </div>
-          <div class="event-meta">
-            <span>◷ 09:00 AM – 01:00 PM</span>
-            <span>⌖ Computer Lab</span>
-          </div>
-          <div class="event-actions">
-            <button class="details-button" type="button" data-detail="programming-contest">View Details</button>
-            <button class="register-button" type="button" data-register="programming-contest">Register</button>
-          </div>
-        </article>
-
-        <article class="event-card" data-category="cultural" data-search="cultural night music dance performance celebration" data-event-id="cultural-night" data-registered="false">
-          <div class="event-banner cultural-banner"><span>CULTURAL</span><strong>CN</strong></div>
-          <div class="event-card-body">
-            <div class="event-date"><strong>22</strong><span>DEC<br>2026</span></div>
-            <div class="event-main">
-              <h3>Cultural Night</h3>
-              <p>Enjoy student performances and creative activities celebrating campus culture.</p>
+            <div class="event-meta">
+              <span>◷ <?= e($start) ?> – <?= e($end) ?></span>
+              <span>⌖ <?= e($event['eventLocation'] ?: 'Location to be announced') ?></span>
             </div>
-          </div>
-          <div class="event-meta">
-            <span>◷ 05:00 PM – 08:00 PM</span>
-            <span>⌖ University Auditorium</span>
-          </div>
-          <div class="event-actions">
-            <button class="details-button" type="button" data-detail="cultural-night">View Details</button>
-            <button class="register-button" type="button" data-register="cultural-night">Register</button>
-          </div>
-        </article>
-
-        <article class="event-card" data-category="career" data-search="career development seminar professional skills" data-event-id="career-seminar" data-registered="false">
-          <div class="event-banner career-banner"><span>CAREER</span><strong>CD</strong></div>
-          <div class="event-card-body">
-            <div class="event-date"><strong>08</strong><span>JAN<br>2027</span></div>
-            <div class="event-main">
-              <h3>Career Development Seminar</h3>
-              <p>Learn about career preparation, professional skills and opportunities after graduation.</p>
+            <div class="event-actions">
+              <button class="details-button" type="button"
+                data-detail="<?= (int)$event['eventID'] ?>"
+                data-title="<?= e($title) ?>"
+                data-description="<?= e($description) ?>"
+                data-date="<?= e($date->format('d F Y')) ?>"
+                data-time="<?= e($start . ' – ' . $end) ?>"
+                data-location="<?= e($event['eventLocation'] ?: 'To be announced') ?>"
+                data-status="<?= $registered ? 'Registered' : 'Not registered' ?>">View Details</button>
+              <?php if ($registered): ?>
+                <form method="post" action="events.php">
+                  <input type="hidden" name="eventID" value="<?= (int)$event['eventID'] ?>">
+                  <input type="hidden" name="action" value="cancel">
+                  <button class="register-button registered" type="submit">Cancel Registration</button>
+                </form>
+              <?php elseif ($full): ?>
+                <button class="register-button" type="button" disabled>Event Full</button>
+              <?php else: ?>
+                <form method="post" action="events.php">
+                  <input type="hidden" name="eventID" value="<?= (int)$event['eventID'] ?>">
+                  <input type="hidden" name="action" value="register">
+                  <button class="register-button" type="submit">Register</button>
+                </form>
+              <?php endif; ?>
             </div>
-          </div>
-          <div class="event-meta">
-            <span>◷ 11:00 AM – 02:00 PM</span>
-            <span>⌖ Seminar Room</span>
-          </div>
-          <div class="event-actions">
-            <button class="details-button" type="button" data-detail="career-seminar">View Details</button>
-            <button class="register-button" type="button" data-register="career-seminar">Register</button>
-          </div>
-        </article>
-
-        <article class="event-card" data-category="academic" data-search="research workshop academic presentation research" data-event-id="research-workshop" data-registered="false">
-          <div class="event-banner academic-banner"><span>ACADEMIC</span><strong>RW</strong></div>
-          <div class="event-card-body">
-            <div class="event-date"><strong>15</strong><span>JAN<br>2027</span></div>
-            <div class="event-main">
-              <h3>Research Workshop</h3>
-              <p>Explore research fundamentals, academic writing and presenting project ideas.</p>
-            </div>
-          </div>
-          <div class="event-meta">
-            <span>◷ 10:00 AM – 01:00 PM</span>
-            <span>⌖ Room 301</span>
-          </div>
-          <div class="event-actions">
-            <button class="details-button" type="button" data-detail="research-workshop">View Details</button>
-            <button class="register-button" type="button" data-register="research-workshop">Register</button>
-          </div>
-        </article>
-
-        <article class="event-card" data-category="cultural" data-search="annual cultural program arts celebration performance" data-event-id="annual-cultural" data-registered="false">
-          <div class="event-banner annual-banner"><span>CULTURAL</span><strong>AC</strong></div>
-          <div class="event-card-body">
-            <div class="event-date"><strong>25</strong><span>JAN<br>2027</span></div>
-            <div class="event-main">
-              <h3>Annual Cultural Program</h3>
-              <p>A university cultural program bringing students together for performances and activities.</p>
-            </div>
-          </div>
-          <div class="event-meta">
-            <span>◷ 04:00 PM – 08:00 PM</span>
-            <span>⌖ Main Auditorium</span>
-          </div>
-          <div class="event-actions">
-            <button class="details-button" type="button" data-detail="annual-cultural">View Details</button>
-            <button class="register-button" type="button" data-register="annual-cultural">Register</button>
-          </div>
-        </article>
+          </article>
+        <?php endforeach; ?>
       </div>
 
-      <p class="events-empty" id="eventsEmpty" hidden>No events match your search or selected filters.</p>
-      <p class="events-note">Event names, dates, times and locations are sample frontend content for demonstration. Replace them with confirmed university event information.</p>
+      <p class="events-note" id="eventsEmpty" <?= count($events) > 0 ? 'hidden' : '' ?>>
+        No upcoming events are currently available.
+      </p>
     </section>
   </main>
 </div>
@@ -212,14 +284,58 @@
       <div><span>Date</span><strong id="modalDate"></strong></div>
       <div><span>Time</span><strong id="modalTime"></strong></div>
       <div><span>Location</span><strong id="modalLocation"></strong></div>
-      <div><span>Category</span><strong id="modalCategory"></strong></div>
+      <div><span>Category</span><strong id="modalCategory">Campus event</strong></div>
       <div><span>Registration</span><strong id="modalStatus"></strong></div>
     </div>
-    <button class="modal-action" id="modalRegisterButton" type="button">Register</button>
+    <button class="modal-action" type="button" data-close-modal>Close</button>
   </section>
 </div>
 
 <script src="js/student.js"></script>
-<script src="js/events.js"></script>
+<script>
+const searchInput = document.getElementById('eventSearch');
+const categoryFilter = document.getElementById('eventCategory');
+const registrationFilter = document.getElementById('registrationFilter');
+const cards = Array.from(document.querySelectorAll('.event-card'));
+const emptyMessage = document.getElementById('eventsEmpty');
+const resultsText = document.getElementById('resultsText');
+
+function filterEvents() {
+  const term = searchInput.value.trim().toLowerCase();
+  let visible = 0;
+  cards.forEach(card => {
+    const matches = card.dataset.search.includes(term);
+    const registered = card.dataset.registered === 'true';
+    const status = registrationFilter.value;
+    const statusMatches = status === 'all' ||
+      (status === 'registered' && registered) ||
+      (status === 'not-registered' && !registered);
+    card.hidden = !(matches && statusMatches);
+    if (!card.hidden) visible++;
+  });
+  emptyMessage.hidden = visible !== 0;
+  resultsText.textContent = 'Showing ' + visible + ' of ' + cards.length + ' events';
+}
+searchInput.addEventListener('input', filterEvents);
+registrationFilter.addEventListener('change', filterEvents);
+
+const modal = document.getElementById('eventModal');
+document.querySelectorAll('[data-detail]').forEach(button => {
+  button.addEventListener('click', () => {
+    document.getElementById('modalTitle').textContent = button.dataset.title;
+    document.getElementById('modalDescription').textContent = button.dataset.description;
+    document.getElementById('modalDate').textContent = button.dataset.date;
+    document.getElementById('modalTime').textContent = button.dataset.time;
+    document.getElementById('modalLocation').textContent = button.dataset.location;
+    document.getElementById('modalStatus').textContent = button.dataset.status;
+    modal.hidden = false;
+  });
+});
+function closeModal() { modal.hidden = true; }
+document.querySelectorAll('[data-close-modal]').forEach(button => button.addEventListener('click', closeModal));
+modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+filterEvents();
+</script>
 </body>
 </html>
