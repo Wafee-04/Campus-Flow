@@ -24,3 +24,15 @@ INSERT IGNORE INTO buildings (id, name, location, floors, total_rooms, status, d
 (10, 'Annex 7',                            'AIUB Main Campus, Kuratoli, Dhaka', 4,  0, 'Active', 'Campus annex building.'),
 (11, 'Annex 8',                            'AIUB Main Campus, Kuratoli, Dhaka', 1,  0, 'Active', 'Campus annex building.'),
 (12, 'Parking & Service Areas',            'AIUB Main Campus, Kuratoli, Dhaka', 1,  0, 'Active', 'Campus parking and service areas.');
+
+CREATE TABLE IF NOT EXISTS rooms (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    room_number VARCHAR(50) NOT NULL,
+    building_id INT NOT NULL,
+    floor INT NOT NULL,
+    type VARCHAR(50) NOT NULL,
+    capacity INT NOT NULL,
+    status ENUM('Active', 'Inactive') NOT NULL DEFAULT 'Active',
+    description TEXT,
+    FOREIGN KEY (building_id) REFERENCES buildings(id) ON DELETE CASCADE
+);
