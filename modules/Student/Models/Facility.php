@@ -1,7 +1,6 @@
 <?php
 class Facility extends Model
 {
-    // Campus facilities together with the rooms that are not part of a facility.
     public function getFacilitiesAndRooms()
     {
         return $this->fetchAll(

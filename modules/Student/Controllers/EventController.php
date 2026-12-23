@@ -55,7 +55,6 @@ class EventController extends Controller
         $this->redirect('events');
     }
 
-    // Returns the reason a student cannot register, or an empty string if they can.
     private function getRegistrationError($eventID)
     {
         $eventModel = new Event($this->conn);

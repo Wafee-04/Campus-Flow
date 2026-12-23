@@ -1,12 +1,7 @@
 <?php
-// Front controller: every Student page is opened through this file.
-// Example: index.php?page=events  or  index.php?page=events&action=register
 
-// Session cookie check: only a logged-in user can open these pages.
-// The login page must save the user's ID in $_SESSION['userID'].
 $loginPage = '../../app/Views/auth/login.php';
 
-// 1. The browser must send a session cookie.
 if (session_status() === PHP_SESSION_NONE) {
     if (!isset($_COOKIE[session_name()])) {
         header('Location: ' . $loginPage);
@@ -15,20 +10,16 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// 2. The session behind that cookie must belong to a logged-in user.
 if (empty($_SESSION['user_id'])) {
     header('Location: ' . $loginPage);
     exit();
 }
 
-// Keep PHP's date and time the same as the campus (XAMPP uses another zone by default).
 date_default_timezone_set('Asia/Dhaka');
 
-// Database connection of the main project. This file creates $conn.
 require_once __DIR__ . '/../../Config/database.php';
 $conn->set_charset('utf8mb4');
 
-// Load a class file from Models or Controllers when the class is first used.
 spl_autoload_register(function ($className) {
     foreach (['Models', 'Controllers'] as $folder) {
         $file = __DIR__ . '/' . $folder . '/' . $className . '.php';
@@ -39,7 +30,6 @@ spl_autoload_register(function ($className) {
     }
 });
 
-// GET routes show a page: page => [controller, method]
 $getRoutes = [
     'dashboard'        => ['DashboardController', 'index'],
     'announcements'    => ['AnnouncementController', 'index'],
@@ -52,7 +42,6 @@ $getRoutes = [
     'profile'          => ['ProfileController', 'index'],
 ];
 
-// POST routes process a form: page/action => [controller, method]
 $postRoutes = [
     'clubs/join'          => ['ClubController', 'join'],
     'events/register'     => ['EventController', 'register'],

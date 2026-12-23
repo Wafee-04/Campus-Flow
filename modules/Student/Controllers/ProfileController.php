@@ -50,7 +50,6 @@ class ProfileController extends Controller
         $this->redirect('profile');
     }
 
-    // Returns an error message, or an empty string when the data is valid.
     private function validateProfile($fullName, $email)
     {
         if (mb_strlen($fullName) < 3 || mb_strlen($fullName) > 100) {

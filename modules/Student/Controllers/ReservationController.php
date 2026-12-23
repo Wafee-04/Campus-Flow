@@ -61,7 +61,6 @@ class ReservationController extends Controller
         $this->redirect('reservations');
     }
 
-    // Returns an error message, or an empty string when the request is valid.
     private function validate($data)
     {
         if ($data['roomID'] <= 0 || $data['reservationDate'] === '' || $data['startTime'] === ''

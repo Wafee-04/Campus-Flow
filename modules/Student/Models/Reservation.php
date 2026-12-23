@@ -1,7 +1,7 @@
 <?php
 class Reservation extends Model
 {
-    // Rooms that can be selected in the reservation form.
+
     public function getAvailableRooms()
     {
         return $this->fetchAll(
@@ -48,7 +48,6 @@ class Reservation extends Model
         );
     }
 
-    // True when the room is already booked for an overlapping time.
     public function hasConflict($data)
     {
         return $this->fetchCount(
@@ -75,7 +74,7 @@ class Reservation extends Model
         ) !== false;
     }
 
-    // Only the student's own pending request can be cancelled.
+
     public function cancel($reservationID, $studentID)
     {
         return $this->execute(

@@ -14,7 +14,7 @@
   box-sizing: border-box;
 }
 
-/* Hidden elements must stay hidden even when a class sets display. */
+
 [hidden] {
   display: none !important;
 }

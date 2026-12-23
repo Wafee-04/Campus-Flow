@@ -1,5 +1,4 @@
 <?php
-// Sidebar links: page => label
 $menu = [
     'dashboard' => 'Dashboard',
     'announcements' => 'Announcements',

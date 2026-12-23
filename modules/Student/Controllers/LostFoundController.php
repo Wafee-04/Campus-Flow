@@ -46,7 +46,6 @@ class LostFoundController extends Controller
         $this->redirect('lost-found');
     }
 
-    // Returns an error message, or an empty string when the data is valid.
     private function validate($data)
     {
         if (!in_array($data['reportType'], ['Lost', 'Found'], true)) {

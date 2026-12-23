@@ -1,7 +1,7 @@
 <?php
 class Event extends Model
 {
-    // Upcoming events with the number of registrations and this student's own status.
+
     public function getUpcomingForStudent($studentID)
     {
         return $this->fetchAll(
@@ -21,7 +21,6 @@ class Event extends Model
         );
     }
 
-    // The next few events for the dashboard.
     public function getUpcoming($limit = 5)
     {
         return $this->fetchAll(
@@ -45,7 +44,6 @@ class Event extends Model
         );
     }
 
-    // One event with the details needed to check whether registration is allowed.
     public function findForRegistration($eventID)
     {
         return $this->fetchOne(
@@ -60,7 +58,6 @@ class Event extends Model
         );
     }
 
-    // Registers the student, or activates a registration that was cancelled before.
     public function register($eventID, $studentID)
     {
         return $this->execute(

@@ -1,7 +1,7 @@
 <?php
 class Announcement extends Model
 {
-    // Published announcements whose audience includes students.
+
     public function getForStudents($limit = 1000)
     {
         return $this->fetchAll(

@@ -1,7 +1,6 @@
 <?php
 class Club extends Model
 {
-    // All clubs, with isMember = 1 for the clubs this student has joined.
     public function getAllForStudent($studentID)
     {
         return $this->fetchAll(

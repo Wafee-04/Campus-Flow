@@ -168,7 +168,7 @@
 }
 
 
-/* Complaint history */
+
 .complaint-history { max-width: 1000px; margin-top: 24px; }
 .complaint-history-card { background:#fff; border:1px solid #E2E8F0; border-radius:7px; padding:18px; margin-bottom:12px; }
 .complaint-history-top { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }

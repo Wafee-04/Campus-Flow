@@ -52,7 +52,6 @@ class ComplaintController extends Controller
         $this->redirect('complaints');
     }
 
-    // Returns an error message, or an empty string when the data is valid.
     private function validate($data)
     {
         if ($data['title'] === '' || $data['category'] === ''
@@ -74,8 +73,6 @@ class ComplaintController extends Controller
         return '';
     }
 
-    // The Complaints table has no title or location column,
-    // so these details are saved together in complaintDescription.
     private function buildDescription($data)
     {
         return "Title: " . $data['title']
@@ -83,7 +80,6 @@ class ComplaintController extends Controller
             . "\n\nDetails: " . $data['description'];
     }
 
-    // Read the title back from the saved description.
     private function getTitle($complaint)
     {
         if (preg_match('/^Title: (.+)/', $complaint['complaintDescription'], $matches)) {
