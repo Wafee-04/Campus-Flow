@@ -16,7 +16,7 @@ class Controller
         $this->conn = $conn;
 
         // index.php has already checked that this session belongs to a logged-in user.
-        $this->studentID = (int) $_SESSION['userID'];
+        $this->studentID = (int) $_SESSION['user_id'];
     }
 
     // Show a view between the shared header and footer.

@@ -31,7 +31,7 @@ $menu = [
         <a class="nav-link<?= $page === 'profile' ? ' profile-link' : '' ?><?= $page === $activePage ? ' active' : '' ?>"
            href="index.php?page=<?= e($page) ?>"><?= e($label) ?></a>
       <?php endforeach; ?>
-      <a class="nav-link logout-link" href="../../index.php">Logout</a>
+      <a class="nav-link logout-link" href="../../public/index.php?url=logout">Logout</a>
     </nav>
   </aside>
 

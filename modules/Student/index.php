@@ -16,7 +16,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // 2. The session behind that cookie must belong to a logged-in user.
-if (empty($_SESSION['userID'])) {
+if (empty($_SESSION['user_id'])) {
     header('Location: ' . $loginPage);
     exit();
 }
