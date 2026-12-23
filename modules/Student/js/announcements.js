@@ -1,25 +1,7 @@
-
 const searchInput = document.getElementById("announcementSearch");
 const categoryFilter = document.getElementById("categoryFilter");
-const notificationPopover = document.getElementById("notificationPopover");
 const announcementCards = document.querySelectorAll(".announcement-card");
 const emptyMessage = document.getElementById("emptyMessage");
-const notificationButton = document.getElementById("notificationButton");
-const sidebar = document.getElementById("sidebar");
-
-notificationButton.addEventListener("click", function () {
-  const isHidden = notificationPopover.hidden;
-  notificationPopover.hidden = !isHidden;
-});
-
-document.addEventListener("click", function (event) {
-  const clickedNotification = notificationButton.contains(event.target);
-  const clickedPopover = notificationPopover.contains(event.target);
-
-  if (!clickedNotification && !clickedPopover) {
-    notificationPopover.hidden = true;
-  }
-});
 
 function filterAnnouncements() {
     const searchText = searchInput.value.trim().toLowerCase();

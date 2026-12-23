@@ -2,7 +2,7 @@
 <?php
 $host = "localhost";
 $username = "root";
-$password = ""; // Use your MariaDB password if you set one
+$password = ""; 
 $database = "CampusFlowDB";
 
 $conn = new mysqli($host, $username, $password, $database);

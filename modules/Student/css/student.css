@@ -14,6 +14,16 @@
   box-sizing: border-box;
 }
 
+/* Hidden elements must stay hidden even when a class sets display. */
+[hidden] {
+  display: none !important;
+}
+
+.clubs-note.error,
+.events-note.error {
+  color: #B42318;
+}
+
 html, body {
   margin: 0;
   min-height: 100%;

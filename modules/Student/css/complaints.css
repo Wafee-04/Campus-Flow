@@ -166,3 +166,22 @@
     gap: 0;
   }
 }
+
+
+/* Complaint history */
+.complaint-history { max-width: 1000px; margin-top: 24px; }
+.complaint-history-card { background:#fff; border:1px solid #E2E8F0; border-radius:7px; padding:18px; margin-bottom:12px; }
+.complaint-history-top { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
+.complaint-history-card h4 { margin:0; color:#173B70; font-size:13px; }
+.complaint-history-card p { color:#64748B; font-size:11px; line-height:1.6; white-space:pre-line; }
+.complaint-history-meta { color:#64748B; font-size:10px; }
+.complaint-status { display:inline-block; padding:5px 9px; border-radius:20px; background:#EFF6FF; color:#1D4ED8; font-size:10px; }
+.complaint-status.resolved { background:#ECFDF3; color:#167447; }
+.complaint-status.rejected { background:#FEF2F2; color:#B42318; }
+.complaint-status.in-progress, .complaint-status.assigned { background:#FFF7ED; color:#C2410C; }
+.complaint-resolution { border-top:1px solid #E2E8F0; padding-top:10px; }
+.complaint-resolution strong { font-size:10px; color:#334155; }
+.complaint-resolution p { margin-bottom:0; }
+.complaint-summary { display:flex; gap:12px; flex-wrap:wrap; margin:0 0 16px; }
+.complaint-summary span { background:#fff; border:1px solid #E2E8F0; border-radius:6px; padding:10px 14px; color:#64748B; font-size:10px; }
+.complaint-summary strong { color:#173B70; font-size:14px; margin-left:6px; }
