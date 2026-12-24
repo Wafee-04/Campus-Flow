@@ -1,5 +1,6 @@
 <?php
 require "config.php";
+require "models/Json.php";
 require "models/Building.php";
 require "models/Room.php";
 require "controllers/BuildingController.php";

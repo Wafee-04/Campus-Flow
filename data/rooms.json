@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "room_number": "DEMO-101",
+        "building_id": 1,
+        "floor": 1,
+        "type": "Classroom",
+        "capacity": 40,
+        "status": "Active",
+        "description": "Demo room."
+    },
+    {
+        "id": 2,
+        "room_number": "DEMO-205",
+        "building_id": 1,
+        "floor": 2,
+        "type": "Laboratory",
+        "capacity": 30,
+        "status": "Active",
+        "description": "Demo room."
+    },
+    {
+        "id": 3,
+        "room_number": "DEMO-401",
+        "building_id": 2,
+        "floor": 4,
+        "type": "Seminar Room",
+        "capacity": 50,
+        "status": "Active",
+        "description": "Demo room."
+    }
+]
