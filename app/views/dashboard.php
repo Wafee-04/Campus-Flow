@@ -1,0 +1,4 @@
+<?php require __DIR__.'/layout.php';?><h1>Maintenance Dashboard</h1><div class="stats">
+<div class="card">Total complaints<strong><?=$counts['total']??0?></strong></div><div class="card">Pending<strong><?=$counts['pending']??0?></strong></div><div class="card">In progress<strong><?=$counts['progress']??0?></strong></div><div class="card">Resolved<strong><?=$counts['resolved']??0?></strong></div><div class="card">My tasks<strong><?=count($myTasks)?></strong></div></div>
+<section class="card"><h2>Recent complaints</h2><?php foreach($latest as $c):?><p><a href="?page=details&id=<?=$c['id']?>"><?=e($c['complaint_code'])?> — <?=e($c['title'])?></a> · <?=e($c['status'])?></p><?php endforeach;?></section>
+<section class="card"><h2>Display preference</h2><button id="themeButton" type="button">Toggle theme</button></section><script src="assets/js/app.js"></script></main></div></body></html>

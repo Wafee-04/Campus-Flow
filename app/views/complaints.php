@@ -1,0 +1,5 @@
+<?php require __DIR__.'/layout.php';?><h1>Complaints</h1><section class="card">
+<div class="filters"><input id="search" placeholder="Search code, title, student or location"><select id="status"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select><select id="priority"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option></select></div><p id="feedback" aria-live="polite"></p>
+<table><thead><tr><th>Code</th><th>Title</th><th>Student</th><th>Location</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody id="rows">
+<?php foreach($rows as $c):?><tr><td><?=e($c['complaint_code'])?></td><td><?=e($c['title'])?></td><td><?=e($c['student_name'])?></td><td><?=e($c['location'])?></td><td><?=e($c['priority'])?></td><td><?=e($c['status'])?></td><td><a href="?page=details&id=<?=$c['id']?>">View</a></td></tr><?php endforeach;?>
+</tbody></table></section><script src="assets/js/complaints.js"></script></main></div></body></html>

@@ -1,0 +1,2 @@
+<?php require __DIR__.'/layout.php';?><h1><?=e($item['title'])?></h1><section class="card">
+<p><b>Code:</b> <?=e($item['complaint_code'])?></p><p><b>Student:</b> <?=e($item['student_name'])?></p><p><b>Location:</b> <?=e($item['location'])?></p><p><b>Priority:</b> <?=e($item['priority'])?></p><p><b>Status:</b> <?=e($item['status'])?></p><p><b>Description:</b><br><?=nl2br(e($item['description']))?></p><a href="?page=complaints">Back</a></section></main></div></body></html>

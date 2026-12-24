@@ -7,25 +7,61 @@
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
-   <div class="sidebar">
+
+<div class="sidebar">
     <div class="brand">Campus Flow</div>
     <div class="brand-sub">Maintenance Staff Portal</div>
-
-    <div class="nav-label">Workspace</div>
-
     <nav class="nav">
-        <a href="index.html">▦ Dashboard</a>
-        <a href="complaints.html">▤ All Complaints</a>
-        <a href="assigned-tasks.html " class="active">✓ Assigned Tasks</a>
-        <a href="pending-complaints.html">◷ Pending Complaints</a>
-        <a href="resolved-complaints.html">● Resolved Complaints</a>
-        <a href="reports.html">▥ Reports</a>
+        <a href="index.html">Dashboard</a>
+        <a href="complaints.html">All Complaints</a>
+        <a href="assigned-tasks.html" class="active">Assigned Tasks</a>
+        <a href="pending-complaints.html">Pending Complaints</a>
+        <a href="resolved-complaints.html">Resolved Complaints</a>
+        <a href="reports.html">Reports</a>
     </nav>
+</div>
 
-    <div class="sidebar-bottom">
-        Campus Flow<br>
-        Maintenance Staff Workspace
-    </div>
-</div> 
+<main class="main">
+    <header class="topbar">
+        <div class="top-title">Assigned Tasks</div>
+        <span class="role-pill">Maintenance Staff</span>
+    </header>
+
+    <section class="content">
+        <div class="welcome">
+            <h1>Assigned Maintenance Tasks</h1>
+            <p>Monitor maintenance tasks assigned to staff members.</p>
+        </div>
+
+        <div class="panel">
+            <div class="toolbar">
+                <input type="search" id="search"
+                       placeholder="Search tasks...">
+                <span class="subtle" id="count"></span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Complaint</th>
+                            <th>Location</th>
+                            <th>Assigned To</th>
+                            <th>Due Date</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/assigned.js"></script>
 </body>
 </html>
