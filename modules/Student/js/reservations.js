@@ -1,9 +1,9 @@
 const statusFilter = document.getElementById('statusFilter');
 const tableBody = document.getElementById('reservationTableBody');
-const rows = Array.from(tableBody.querySelectorAll('tr'));
 const emptyReservations = document.getElementById('emptyReservations');
 
 function filterReservations() {
+  const rows = tableBody.querySelectorAll('tr');
   const selected = statusFilter.value;
   let visible = 0;
   rows.forEach(row => {

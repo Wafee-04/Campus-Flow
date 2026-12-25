@@ -1,9 +1,9 @@
 const clubSearch=document.getElementById("clubSearch");
 const clubCategory=document.getElementById("clubCategory");
-const clubCards=document.querySelectorAll(".club-card");
 const clubsEmpty=document.getElementById("clubsEmpty");
 
 function filterClubs(){
+  const clubCards=document.querySelectorAll(".club-card");
   const term=clubSearch.value.trim().toLowerCase();
   const category=clubCategory.value;
   let visible=0;

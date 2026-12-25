@@ -5,20 +5,77 @@ const typeFilter = document.getElementById('typeFilter');
 const emptyMessage = document.getElementById('emptyMessage');
 const formMessage = document.getElementById('formMessage');
 
-function filterItems() {
-  const searchText = itemSearch.value.trim().toLowerCase();
-  const selectedType = typeFilter.value;
-  const cards = itemList.querySelectorAll('.item-card');
-  let visibleCount = 0;
+// AJAX search: ask the server for matching reports while the user types.
+let searchRequest = null;
 
-  cards.forEach(card => {
-    const matchesText = card.textContent.toLowerCase().includes(searchText);
-    const matchesType = selectedType === 'all' || card.dataset.type === selectedType;
-    card.hidden = !(matchesText && matchesType);
-    if (!card.hidden) visibleCount++;
+function filterItems() {
+  if (searchRequest) searchRequest.abort();   // ignore the older search
+
+  const url = "index.php?page=lost-found"
+    + "&search=" + encodeURIComponent(itemSearch.value.trim())
+    + "&type=" + encodeURIComponent(typeFilter.value);
+
+  const xhr = new XMLHttpRequest();
+  searchRequest = xhr;
+  xhr.open("GET", url, true);
+  xhr.onload = function () {
+    if (xhr.status !== 200) {
+      showSearchMessage("Search failed. Please try again.");
+      return;
+    }
+    let items;
+    try {
+      items = JSON.parse(xhr.responseText);
+    } catch (error) {
+      location.reload();                      // session expired
+      return;
+    }
+    showItems(items);
+  };
+  xhr.onerror = function () {
+    showSearchMessage("Network error. Please try again.");
+  };
+  xhr.send();
+}
+
+function showSearchMessage(text) {
+  emptyMessage.textContent = text;
+  emptyMessage.hidden = false;
+}
+
+// Make one element with a class and plain text (safe from script injection).
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+function showItems(items) {
+  itemList.innerHTML = "";
+
+  items.forEach(function (item) {
+    const card = makeElement("article", "item-card", "");
+    card.dataset.type = item.reportType;
+
+    const top = makeElement("div", "item-card-top", "");
+    const tagClass = item.reportType === "Lost" ? "lost-tag" : "found-tag";
+    top.appendChild(makeElement("span", "item-tag " + tagClass, item.reportType));
+    top.appendChild(makeElement("span", "item-date", item.dateLabel));
+
+    card.appendChild(top);
+    card.appendChild(makeElement("h4", "", item.itemName));
+    card.appendChild(makeElement("p", "", item.itemDescription || "No additional description provided."));
+    card.appendChild(makeElement("span", "item-location", "Location: " + item.location));
+    card.appendChild(makeElement("small", "item-status", "Status: " + item.itemStatus));
+    itemList.appendChild(card);
   });
 
-  emptyMessage.hidden = visibleCount !== 0;
+  if (items.length === 0) {
+    showSearchMessage("No reports match your search.");
+  } else {
+    emptyMessage.hidden = true;
+  }
 }
 
 itemSearch.addEventListener('input', filterItems);
@@ -60,5 +117,3 @@ function showError(message) {
   formMessage.textContent = message;
   formMessage.classList.add('error');
 }
-
-filterItems();

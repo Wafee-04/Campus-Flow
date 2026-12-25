@@ -24,4 +24,21 @@ class LostFound extends Model
             ]
         ) !== false;
     }
+
+    public function searchOpenReports($text, $type)
+    {
+      
+        $like = '%' . addcslashes($text, '%_\\') . '%';
+
+        return $this->fetchAll(
+            "SELECT reportType, itemName, itemDescription, location, lfDate, itemStatus
+             FROM LostFound
+             WHERE itemStatus = 'Open'
+               AND (itemName LIKE ? OR itemDescription LIKE ? OR location LIKE ?)
+               AND (? = 'all' OR reportType = ?)
+             ORDER BY lfDate DESC, lfID DESC",
+            'sssss',
+            [$like, $like, $like, $type, $type]
+        );
+    }
 }

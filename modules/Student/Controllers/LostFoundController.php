@@ -3,6 +3,11 @@ class LostFoundController extends Controller
 {
     public function index()
     {
+        // AJAX search request: send only the matching reports as JSON.
+        if (isset($_GET['search'])) {
+            $this->search();
+        }
+
         $lostFoundModel = new LostFound($this->conn);
         $items = $lostFoundModel->getOpenReports();
 
@@ -21,6 +26,26 @@ class LostFoundController extends Controller
             'lostCount' => $lostCount,
             'foundCount' => count($items) - $lostCount
         ]);
+    }
+
+    private function search()
+    {
+        $text = is_string($_GET['search']) ? trim($_GET['search']) : '';
+        $type = $_GET['type'] ?? 'all';
+        if (!in_array($type, ['Lost', 'Found'], true)) {
+            $type = 'all';
+        }
+
+        $lostFoundModel = new LostFound($this->conn);
+        $items = $lostFoundModel->searchOpenReports($text, $type);
+
+        foreach ($items as $key => $item) {
+            $items[$key]['dateLabel'] = date('d M Y', strtotime($item['lfDate']));
+        }
+
+        header('Content-Type: application/json');
+        echo json_encode($items);
+        exit();
     }
 
     public function report()

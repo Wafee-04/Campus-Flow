@@ -45,6 +45,19 @@ class Controller
 
     protected function redirect($page)
     {
+        // AJAX request: reply with JSON instead of reloading the page.
+        if ($this->post('ajax') === '1') {
+            $reply = [
+                'success' => ($_SESSION['studentMessageType'] ?? '') === 'success',
+                'message' => $_SESSION['studentMessage'] ?? ''
+            ];
+            unset($_SESSION['studentMessage'], $_SESSION['studentMessageType']);
+
+            header('Content-Type: application/json');
+            echo json_encode($reply);
+            exit();
+        }
+
         header('Location: index.php?page=' . $page);
         exit();
     }
