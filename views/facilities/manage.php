@@ -1,37 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manage Facilities - Campus Flow</title>
-    <link rel="stylesheet" href="../../Assets/css/common.css">
-    <link rel="stylesheet" href="../../Assets/css/facilities.css">
-</head>
-
-<body>
-    <div class="facilities-layout">
-
-        <header class="facilities-navbar">
-            <span class="facilities-navbar-brand">Campus Flow</span>
-            <span class="facilities-navbar-title">Manage Facilities</span>
-            <span class="facilities-navbar-user">Demo User</span>
-        </header>
-
-        <aside class="facilities-sidebar">
-            <ul>
-                <li><a href="#">Overview</a></li>
-                <li><a href="buildings.html">Buildings</a></li>
-                <li><a href="rooms.html">Rooms</a></li>
-                <li><a href="facilities.html" class="active">Facilities</a></li>
-                <li><a href="reservations.html">Reservations</a></li>
-            </ul>
-        </aside>
-
+<?php require "views/layout/header.php"; ?>
         <main class="facilities-content">
             <div class="facilities-page-header">
                 <h1>Manage Facilities</h1>
-                <a class="facilities-button facilities-button-secondary" href="facilities.html">Back to Facilities</a>
+                <a class="facilities-button facilities-button-secondary" href="index.php?page=facilities">Back to Facilities</a>
             </div>
 
             <div class="facilities-card">
@@ -109,10 +80,6 @@
             </div>
         </main>
 
-    </div>
-
-    <script src="../../Assets/js/buildings.js"></script>
-    <script src="../../Assets/js/facilities.js"></script>
-</body>
-
-</html>
+<script>var buildings = <?php echo json_encode($buildingList); ?>;</script>
+<script src="Assets/js/facilities.js"></script>
+<?php require "views/layout/footer.php"; ?>

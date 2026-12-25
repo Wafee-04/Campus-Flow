@@ -1,0 +1,110 @@
+[
+    {
+        "id": 1,
+        "name": "D-Building (Engineering & Science)",
+        "location": "AIUB Main Campus, Kuratoli, Dhaka",
+        "floors": 10,
+        "total_rooms": 2,
+        "status": "Active",
+        "description": "Engineering and Science building."
+    },
+    {
+        "id": 2,
+        "name": "C-Building",
+        "location": "AIUB Main Campus, Kuratoli, Dhaka",
+        "floors": 7,
+        "total_rooms": 1,
+        "status": "Active",
+        "description": "C-Building, campus facilities."
+    },
+    {
+        "id": 3,
+        "name": "Cafeteria and Food Court",
+        "location": "AIUB Main Campus, Kuratoli, Dhaka",
+        "floors": 2,
+        "total_rooms": 0,
+        "status": "Active",
+        "description": "Campus cafeteria and food court."
+    },
+    {
+        "id": 4,
+        "name": "Annex 1",
+        "location": "AIUB Main Campus, Kuratoli, Dhaka",
+        "floors": 1,
+        "total_rooms": 0,
+        "status": "Active",
+        "description": "Campus annex building."
+    },
+    {
+        "id": 5,
+        "name": "Annex 2",
+        "location": "AIUB Main Campus, Kuratoli, Dhaka",
+        "floors": 2,
+        "total_rooms": 0,
+        "status": "Active",
+        "description": "Campus annex building."
+    },
+    {
+        "id": 6,
+        "name": "Annex 3",
+        "location": "AIUB Main Campus, Kuratoli, Dhaka",
+        "floors": 2,
+        "total_rooms": 0,
+        "status": "Active",
+        "description": "Campus annex building."
+    },
+    {
+        "id": 7,
+        "name": "Annex 4",
+        "location": "AIUB Main Campus, Kuratoli, Dhaka",
+        "floors": 2,
+        "total_rooms": 0,
+        "status": "Active",
+        "description": "Campus annex building."
+    },
+    {
+        "id": 8,
+        "name": "Annex 5",
+        "location": "AIUB Main Campus, Kuratoli, Dhaka",
+        "floors": 1,
+        "total_rooms": 0,
+        "status": "Active",
+        "description": "Campus annex building."
+    },
+    {
+        "id": 9,
+        "name": "Annex 6",
+        "location": "AIUB Main Campus, Kuratoli, Dhaka",
+        "floors": 2,
+        "total_rooms": 0,
+        "status": "Active",
+        "description": "Campus annex building."
+    },
+    {
+        "id": 10,
+        "name": "Annex 7",
+        "location": "AIUB Main Campus, Kuratoli, Dhaka",
+        "floors": 4,
+        "total_rooms": 0,
+        "status": "Active",
+        "description": "Campus annex building."
+    },
+    {
+        "id": 11,
+        "name": "Annex 8",
+        "location": "AIUB Main Campus, Kuratoli, Dhaka",
+        "floors": 1,
+        "total_rooms": 0,
+        "status": "Active",
+        "description": "Campus annex building."
+    },
+    {
+        "id": 12,
+        "name": "Parking & Service Areas",
+        "location": "AIUB Main Campus, Kuratoli, Dhaka",
+        "floors": 1,
+        "total_rooms": 0,
+        "status": "Active",
+        "description": "Campus parking and service areas."
+    }
+]

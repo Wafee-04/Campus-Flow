@@ -50,7 +50,7 @@ function showFacilities() {
             html += "<td>" + buildingName + "</td>";
             html += "<td>" + f.openingHours + "</td>";
             html += '<td><span class="' + getFacilityStatusClass(f.status) + '">' + f.status + "</span></td>";
-            html += '<td><a class="facilities-button facilities-button-small" href="facility-details.html?id=' + f.id + '">View</a></td>';
+            html += '<td><a class="facilities-button facilities-button-small" href="index.php?page=facility-details&id=' + f.id + '">View</a></td>';
             html += "</tr>";
         }
     }
@@ -87,7 +87,7 @@ function showFacilityDetails() {
     html += "</dl>";
 
     if (found.reservable && found.status == "Open") {
-        html += '<p><a class="facilities-button" href="make-reservation.html?facility=' + found.id + '">Make Reservation</a></p>';
+        html += '<p><a class="facilities-button" href="index.php?page=reservations&facility=' + found.id + '">Make Reservation</a></p>';
     } else {
         html += '<p class="facilities-note">This facility cannot be reserved.</p>';
     }
