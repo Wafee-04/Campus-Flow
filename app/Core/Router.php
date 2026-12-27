@@ -5,7 +5,7 @@ class Router
 {
     private $routes = [];
 
-    // Register a GET route
+    
     public function get($url, $controller, $method)
     {
         $this->routes['GET'][$this->normalizeUrl($url)] = [
@@ -15,14 +15,14 @@ class Router
     }
 
     public function post($url, $controller, $method)
-{
-    $this->routes['POST'][$this->normalizeUrl($url)] = [
-        'controller' => $controller,
-        'method' => $method
-    ];
-}
+    {
+        $this->routes['POST'][$this->normalizeUrl($url)] = [
+            'controller' => $controller,
+            'method' => $method
+        ];
+    }
 
-    // Normalize URLs
+    
     private function normalizeUrl($url)
     {
         $url = '/' . trim($url, '/');
@@ -30,7 +30,7 @@ class Router
         return $url === '/' ? '/' : $url;
     }
 
-    // Match and execute a route
+    
     public function dispatch()
     {
         $url = $_GET['url'] ?? '/';
