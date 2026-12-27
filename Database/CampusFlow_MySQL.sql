@@ -266,4 +266,3 @@ CREATE TABLE Notifications (
 -- Verify table creation:
 SHOW TABLES;
 
-SELECT * from roles

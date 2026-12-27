@@ -42,7 +42,9 @@ loginForm.addEventListener("submit", function(event){
         return;
     }
 
-    loginMessage.textContent = "Logging in";
+    setTimeout(function(){
+    window.location.href = "../admin/dashboard.html";
+}, 1000);
 
     loginMessage.className = "message-success";
 });

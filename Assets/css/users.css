@@ -55,15 +55,23 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
+.toolbar-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 22px;
+}
+
 .toolbar-heading h2 {
+    color: #173B70;
     font-size: 19px;
-    color: var(--text-color);
     margin-bottom: 6px;
 }
 
 .toolbar-heading p {
+    color: #64748B;
     font-size: 13px;
-    color: var(--secondary-text);
 }
 .users-toolbar .users-filters {
     display: flex;
