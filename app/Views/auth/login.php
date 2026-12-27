@@ -24,6 +24,7 @@
                     <div>
                         <label for="email">Email</label>
                         <input
+                            value="<?= htmlspecialchars($_COOKIE['remembered_email'] ?? '') ?>"
                             type="email"
                             id="email"
                             name="email"
