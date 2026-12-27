@@ -4,7 +4,7 @@ require_once __DIR__ . '/../Core/Database.php';
 
 class AuthController extends Controller
 {
-    // Display the login page
+    
     public function login()
     {
         $this->view('auth/login', [
@@ -12,13 +12,13 @@ class AuthController extends Controller
         ]);
     }
 
-    // Process submitted login credentials
+    
     public function authenticate()
     {
         $email = trim($_POST['email'] ?? '');
         $password = $_POST['password'] ?? '';
 
-        // 1. Check empty fields
+        
         if ($email === '' || $password === '') {
             $this->view('auth/login', [
                 'error' => 'Please fill in all fields.'
@@ -26,7 +26,7 @@ class AuthController extends Controller
             return;
         }
 
-        // 2. Validate email format
+       
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $this->view('auth/login', [
                 'error' => 'Please enter a valid email address.'
@@ -34,7 +34,7 @@ class AuthController extends Controller
             return;
         }
 
-        // 3. Validate AIUB email domain
+        
         if (!preg_match('/@(student\.aiub\.edu|aiub\.edu)$/i', $email)) {
             $this->view('auth/login', [
                 'error' => 'Please use your official AIUB email address.'
@@ -42,10 +42,9 @@ class AuthController extends Controller
             return;
         }
 
-        // 4. Connect to database
+        
         $conn = Database::connect();
 
-        // 5. Find user by email
         $stmt = $conn->prepare(
             "SELECT userID, userName, email, passwordHash,
                     roleID, accountStatus
@@ -58,7 +57,7 @@ class AuthController extends Controller
 
         $result = $stmt->get_result();
 
-        // 6. Verify user credentials and account status
+        
         if ($result->num_rows === 1) {
 
             $user = $result->fetch_assoc();
@@ -67,8 +66,26 @@ class AuthController extends Controller
                 password_verify($password, $user['passwordHash']) &&
                 $user['accountStatus'] === 'Active'
             ) {
+                if (isset($_POST['remember'])) {
+                    setcookie(
+                        "remembered_email",
+                        $email,
+                        time() + (30 * 24 * 60 * 60),
+                        "/CampusFlow/",
+                        "",
+                        false,
+                        true
+                    );
+                } else {
+                    setcookie(
+                        "remembered_email",
+                        "",
+                        time() - 3600,
+                        "/CampusFlow/"
+                    );
+                }
 
-                // 7. Start session after successful authentication
+                
                 if (session_status() === PHP_SESSION_NONE) {
                     session_start();
                 }
@@ -82,7 +99,7 @@ class AuthController extends Controller
 
                 $stmt->close();
 
-                // 8. Redirect according to user role
+                
                 switch ((int)$user['roleID']) {
 
                     case 1:
@@ -122,7 +139,7 @@ class AuthController extends Controller
 
         $stmt->close();
 
-        // 9. Show error if authentication fails
+        
         $this->view('auth/login', [
             'error' => 'Invalid email, password or inactive account.'
         ]);
