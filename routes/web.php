@@ -24,3 +24,5 @@ $router->get('/admin/buildings', 'BuildingController', 'index');
 $router->get('/admin/departments', 'DepartmentController', 'index');
 
 $router->post('/login', 'AuthController', 'authenticate');
+
+$router->get('/logout', 'LogoutController', 'index');
